@@ -38,6 +38,10 @@
             margin: 10px;
         }
 
+        nav a:hover {
+            color: #38bdf8;
+        }
+
         .hero {
             text-align: center;
             padding: 100px 20px;
@@ -66,6 +70,12 @@
             border-radius: 8px;
             text-decoration: none;
             margin-top: 20px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #0369a1;
+            transform: translateY(-2px);
         }
 
         .courses {
@@ -85,6 +95,12 @@
             padding: 28px;
             border-radius: 12px;
             border: 1px solid #263b59;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-4px);
         }
 
         .card h3 {
@@ -100,6 +116,12 @@
             text-align: center;
             padding: 25px;
             color: #aab8cc;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 36px;
+            }
         }
     </style>
 </head>
@@ -117,14 +139,19 @@
 </header>
 
 <section class="hero" id="home">
-    <h1>Learn Coding.<br><span>Build Your Future.</span></h1>
+
+    <h1>Learn Coding.<br>
+        <span>Build Your Future.</span>
+    </h1>
 
     <p>Your journey into programming starts here.</p>
 
     <a href="#courses" class="btn">Explore Courses</a>
+
 </section>
 
 <section class="courses" id="courses">
+
     <h2>Explore Our Courses</h2>
 
     <div class="cards">
@@ -132,34 +159,40 @@
         <div class="card">
             <h3>Python</h3>
             <p>Learn Python programming from the beginning.</p>
-            <a href="#about" class="btn">Explore</a>
+            <a href="python.html" class="btn">Explore</a>
         </div>
 
         <div class="card">
-    <h3>HTML & CSS</h3>
-    <p>Learn how to create beautiful websites.</p>
-    <a href="html.html" class="btn">Explore</a>
-</div>
+            <h3>HTML & CSS</h3>
+            <p>Learn how to create beautiful websites.</p>
+            <a href="html.html" class="btn">Explore</a>
+        </div>
 
         <div class="card">
             <h3>Code Lab</h3>
             <p>Practise writing and testing your code.</p>
-            <a href="#about" class="btn">Explore</a>
+            <a href="codelab.html" class="btn">Explore</a>
         </div>
 
         <div class="card">
             <h3>Coding Quizzes</h3>
             <p>Test your knowledge with fun challenges.</p>
-            <a href="#about" class="btn">Explore</a>
+            <a href="quizzes.html" class="btn">Explore</a>
         </div>
 
     </div>
+
 </section>
 
 <section class="courses" id="about">
+
     <h2>About Pythoneer</h2>
-    <p>We help beginners learn programming through lessons,
-    practice and challenges.</p>
+
+    <p>
+        We help beginners learn programming through lessons,
+        practice and challenges.
+    </p>
+
 </section>
 
 <footer>
