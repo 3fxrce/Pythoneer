@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pythoneer | Coding Quizzes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080f1e;
+    color: white;
+    text-align: center;
+}
+
+header {
+    background: #101c32;
+    padding: 22px;
+}
+
+header h2 {
+    color: #38bdf8;
+    margin: 0;
+}
+
+.container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.card {
+    background: #14243d;
+    border: 1px solid #263b59;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+h2 {
+    color: #38bdf8;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+#feedback {
+    margin: 15px;
+    font-weight: bold;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #38bdf8;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>PYTHONEER</h2>
+</header>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Python Coding Quiz</h2>
+        <p id="progress">Question 1 of 5</p>
+
+        <h3 id="question"></h3>
+
+        <div id="answers"></div>
+
+        <p id="feedback"></p>
+
+        <button id="next" onclick="nextQuestion()" hidden>
+            Next Question
+        </button>
+
+        <h3 id="score"></h3>
+
+        <button id="restart" onclick="startQuiz()" hidden>
+            Try Again
+        </button>
+
+    </div>
+
+    <a href="index.html" class="back">← Back to Home</a>
+</div>
+
+<script>
+
+const questions = [
+    {
+        question: "What does print() do in Python?",
+        answers: [
+            "Deletes code",
+            "Displays information",
+            "Creates a website",
+            "Stops the computer"
+        ],
+        correct: 1
+    },
+    {
+        question: "Which symbol is used for comments in Python?",
+        answers: ["//", "<!--", "#", "@"],
+        correct: 2
+    },
+    {
+        question: "What does the word 'else' do?",
+        answers: [
+            "Repeats code",
+            "Runs when an if condition is false",
+            "Deletes a variable",
+            "Starts Python"
+        ],
+        correct: 1
+    },
+    {
+        question: "Which one is a Python variable?",
+        answers: [
+            "my_name",
+            "print!",
+            "<hello>",
+            "123name!"
+        ],
+        correct: 0
+    },
+    {
+        question: "Which function gets information from a user?",
+        answers: [
+            "print()",
+            "input()",
+            "start()",
+            "write()"
+        ],
+        correct: 1
+    }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function startQuiz() {
+    current = 0;
+    points = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+    answered = false;
+
+    document.getElementById("progress").textContent =
+        "Question " + (current + 1) + " of " + questions.length;
+
+    document.getElementById("question").textContent =
+        questions[current].question;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("next").hidden = true;
+    document.getElementById("score").textContent = "";
+    document.getElementById("restart").hidden = true;
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    questions[current].answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index);
+
+        answers.appendChild(button);
+    });
+}
+
+function checkAnswer(index) {
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[current].correct;
+    const buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach((button, i) => {
+        button.disabled = true;
+
+        if (i === correct) {
+            button.style.background = "#15803d";
+        }
+    });
+
+    if (index === correct) {
+        points++;
+        document.getElementById("feedback").textContent =
+            "Correct! Great job!";
+    } else {
+        document.getElementById("feedback").textContent =
+            "Not quite! The green answer is correct.";
+    }
+
+    document.getElementById("next").hidden = false;
+
+    if (current === questions.length - 1) {
+        document.getElementById("next").textContent = "See Results";
+    } else {
+        document.getElementById("next").textContent = "Next Question";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("question").textContent =
+            "Quiz Completed!";
+
+        document.getElementById("answers").innerHTML = "";
+
+        document.getElementById("progress").textContent =
+            "All questions completed!";
+
+        document.getElementById("feedback").textContent = "";
+
+        document.getElementById("next").hidden = true;
+
+        document.getElementById("score").textContent =
+            "Your score: " + points + " / " + questions.length;
+
+        document.getElementById("restart").hidden = false;
+    }
+}
+
+startQuiz();
+
+</script>
+
+</body>
+</html>
