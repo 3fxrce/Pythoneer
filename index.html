@@ -59,7 +59,7 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
  let dropNumber = 0;
  const falling = [];
  const stuck = [];
- const spawnEvery = 190;
+ const spawnEvery = 65;
  const maxStuck = 36;
 
  function resize() {
@@ -83,8 +83,8 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
    y: startOnScreen ? Math.random() * height : -15 - Math.random() * 70,
    radius,
    length: 11 + Math.random() * 8,
-   speed: 190 + Math.random() * 150,
-   alpha: 0.42 + Math.random() * 0.22,
+   speed: 230 + Math.random() * 190,
+   alpha: 0.48 + Math.random() * 0.24,
    shouldStick,
    bornAt: performance.now(),
    expiresAt: performance.now() + 5000,
@@ -146,7 +146,7 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
  }
 
  // Populate the scene immediately while preserving the 10-fall / 2-stick sequence.
- for (let i = 0; i < 24; i += 1) makeDrop(true);
+ for (let i = 0; i < 55; i += 1) makeDrop(true);
  window.requestAnimationFrame(frame);
 })();
 </script>
