@@ -5,7 +5,7 @@
 <title>Pythoneer | Learn to Code</title><link rel="icon" type="image/png" href="favicon.png.png">
 <style>
 :root{--bg:#080f1e;--panel:#101c32;--card:#14243d;--line:#263b59;--blue:#38bdf8;--muted:#b8c5d8}
-*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6;position:relative;isolation:isolate}body::before{content:"";position:fixed;inset:-120px 0 0;z-index:-1;pointer-events:none;opacity:.62;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27160%27 viewBox=%270 0 120 160%27%3E%3Cpath d=%27M18 8 C18 8 8 23 8 30 A10 10 0 0 0 28 30 C28 23 18 8 18 8Z%27 fill=%27%2338bdf8%27 fill-opacity=%27.78%27/%3E%3Cpath d=%27M82 58 C82 58 76 68 76 73 A6 6 0 0 0 88 73 C88 68 82 58 82 58Z%27 fill=%27%2360a5fa%27 fill-opacity=%27.68%27/%3E%3Cpath d=%27M45 112 C45 112 36 126 36 132 A9 9 0 0 0 54 132 C54 126 45 112 45 112Z%27 fill=%27%230ea5e9%27 fill-opacity=%27.72%27/%3E%3Cpath d=%27M108 18 C108 18 104 25 104 29 A4 4 0 0 0 112 29 C112 25 108 18 108 18Z%27 fill=%27%237dd3fc%27 fill-opacity=%27.7%27/%3E%3C/svg%3E");background-repeat:repeat;background-size:120px 160px;animation:raindropsFall 1.25s linear infinite}@keyframes raindropsFall{from{background-position:0 -160px}to{background-position:0 0}}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6;position:relative;isolation:isolate}#rainCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 a{color:inherit}.sidebar{width:245px;height:100vh;position:fixed;inset:0 auto 0 0;background:var(--panel);border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;z-index:5}
 .logo{font-size:25px;font-weight:bold;letter-spacing:1px;color:var(--blue);text-decoration:none;text-align:center;margin:5px 0 35px}.menu-title{color:#71849f;font-size:11px;font-weight:bold;letter-spacing:2px;margin:0 12px 12px}
 nav{display:grid;gap:7px}.menu-link{padding:12px;text-decoration:none;color:#c1cede;border-radius:9px;transition:.2s}.menu-link:hover,.menu-link.active{background:#1e3655;color:var(--blue)}
@@ -21,8 +21,9 @@ main{margin-left:245px;min-height:100vh}.topbar{padding:16px 5%;display:flex;jus
 .tip,.about{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:20px}.tip{border-left:4px solid var(--blue)}.tip h3{color:var(--blue);margin:0 0 5px}.tip p,.about p{color:#bdcce0;margin:0}
 footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--line);margin-top:40px}
 @media(max-width:760px){.sidebar{position:relative;width:100%;height:auto;padding:15px}.logo{margin:3px 0 13px}.menu-title,.sidebar-note{display:none}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.menu-link{font-size:13px;padding:9px}main{margin-left:0}.hero{margin:22px 4%;padding:35px 22px}.section{margin:30px 4%}.topbar{padding:13px 4%}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.window-dot{animation:none!important}body::before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.window-dot{animation:none!important}#rainCanvas{display:none!important}}
 </style></head><body>
+<canvas id="rainCanvas" aria-hidden="true"></canvas>
 <aside class="sidebar"><a class="logo" href="index.html">PYTHONEER</a><p class="menu-title">LEARNING MENU</p>
 <nav aria-label="Main navigation">
 <a class="menu-link active" href="index.html" aria-current="page">🏠 Home</a>
@@ -42,4 +43,96 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
 <article class="card"><div class="icon">🧠</div><h3>Coding Quizzes</h3><p>Check what you remember and practise your coding knowledge.</p><a class="btn" href="quizzes.html">Take a Quiz</a></article></div>
 <div class="tip"><h3>✨ New to programming?</h3><p>Start with Python Basics, try each example, then open Code Lab and experiment. Making mistakes is part of learning.</p></div></section>
 <section class="section about" id="about"><h2>About Pythoneer</h2><p>Pythoneer is a beginner-friendly place to learn programming through clear lessons, hands-on practice and quizzes. Our goal is to make coding easier to understand and fun to explore.</p></section>
-<footer>© 2026 Pythoneer · Learn. Practise. Create.</footer></main></body></html>
+<footer>© 2026 Pythoneer · Learn. Practise. Create.</footer></main>
+<script>
+(() => {
+ const canvas = document.getElementById("rainCanvas");
+ if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ const ctx = canvas.getContext("2d");
+ if (!ctx) return;
+
+ let width = 0;
+ let height = 0;
+ let pixelRatio = 1;
+ let lastFrame = 0;
+ let spawnClock = 0;
+ let dropNumber = 0;
+ const falling = [];
+ const stuck = [];
+ const spawnEvery = 280;
+ const maxStuck = 36;
+
+ function resize() {
+  pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = Math.round(width * pixelRatio);
+  canvas.height = Math.round(height * pixelRatio);
+  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+ }
+ window.addEventListener("resize", resize, { passive: true });
+ resize();
+
+ function makeDrop() {
+  const patternPosition = dropNumber % 12;
+  const shouldStick = patternPosition >= 10;
+  dropNumber += 1;
+  const radius = 2.4 + Math.random() * 2.1;
+  falling.push({
+   x: Math.random() * width,
+   y: -15 - Math.random() * 70,
+   radius,
+   length: radius * (2.8 + Math.random() * 1.1),
+   speed: 260 + Math.random() * 260,
+   alpha: 0.38 + Math.random() * 0.32,
+   shouldStick,
+   stopAt: height * (0.18 + Math.random() * 0.64)
+  });
+ }
+
+ function drawDrop(drop) {
+  ctx.save();
+  ctx.translate(drop.x, drop.y);
+  ctx.fillStyle = "rgba(56,189,248," + drop.alpha + ")";
+  ctx.shadowColor = "rgba(56,189,248,0.45)";
+  ctx.shadowBlur = 7;
+  ctx.beginPath();
+  ctx.moveTo(0, -drop.length * 0.58);
+  ctx.bezierCurveTo(drop.radius * 1.25, -drop.length * 0.12, drop.radius * 1.3, drop.length * 0.28, 0, drop.length * 0.52);
+  ctx.bezierCurveTo(-drop.radius * 1.3, drop.length * 0.28, -drop.radius * 1.25, -drop.length * 0.12, 0, -drop.length * 0.58);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+ }
+
+ function frame(now) {
+  const delta = Math.min((now - (lastFrame || now)) / 1000, 0.05);
+  lastFrame = now;
+  spawnClock += delta * 1000;
+  while (spawnClock >= spawnEvery) {
+   spawnClock -= spawnEvery;
+   makeDrop();
+  }
+
+  ctx.clearRect(0, 0, width, height);
+  for (let i = falling.length - 1; i >= 0; i -= 1) {
+   const drop = falling[i];
+   drop.y += drop.speed * delta;
+   if (drop.shouldStick && drop.y >= drop.stopAt) {
+    stuck.push({ ...drop, y: drop.stopAt, shouldStick: false });
+    if (stuck.length > maxStuck) stuck.shift();
+    falling.splice(i, 1);
+   } else if (drop.y > height + 30) {
+    falling.splice(i, 1);
+   } else {
+    drawDrop(drop);
+   }
+  }
+  for (const drop of stuck) drawDrop(drop);
+  window.requestAnimationFrame(frame);
+ }
+
+ window.requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
