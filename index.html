@@ -5,12 +5,12 @@
 <title>Pythoneer | Learn to Code</title><link rel="icon" type="image/png" href="favicon.png.png">
 <style>
 :root{--bg:#080f1e;--panel:#101c32;--card:#14243d;--line:#263b59;--blue:#38bdf8;--muted:#b8c5d8}
-*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6;position:relative;isolation:isolate}#rainCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6;position:relative;isolation:isolate}#rainCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block;opacity:1;mix-blend-mode:screen}
 a{color:inherit}.sidebar{width:245px;height:100vh;position:fixed;inset:0 auto 0 0;background:var(--panel);border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;z-index:5}
 .logo{font-size:25px;font-weight:bold;letter-spacing:1px;color:var(--blue);text-decoration:none;text-align:center;margin:5px 0 35px}.menu-title{color:#71849f;font-size:11px;font-weight:bold;letter-spacing:2px;margin:0 12px 12px}
 nav{display:grid;gap:7px}.menu-link{padding:12px;text-decoration:none;color:#c1cede;border-radius:9px;transition:.2s}.menu-link:hover,.menu-link.active{background:#1e3655;color:var(--blue)}
 .sidebar-note{margin-top:auto;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:13px}
-main{margin-left:245px;min-height:100vh;position:relative;z-index:1}.topbar{padding:16px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #1c304b;color:var(--muted);font-size:14px}.status{color:#86efac;background:#123a37;padding:6px 11px;border-radius:30px;font-size:12px}
+main{margin-left:245px;min-height:100vh;position:relative;z-index:3}.topbar{padding:16px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #1c304b;color:var(--muted);font-size:14px}.status{color:#86efac;background:#123a37;padding:6px 11px;border-radius:30px;font-size:12px}
 .topbar-right{display:flex;align-items:center;gap:14px}.window-dots{display:flex;align-items:center;gap:7px}.window-dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 1px 2px #0005}.window-dot.red{background:#ff5f57}.window-dot.yellow{background:#febc2e}.window-dot.green{background:#28c840}
 @keyframes dotJump{0%,65%,100%{transform:translateY(0)}15%{transform:translateY(-7px)}30%{transform:translateY(0)}}.window-dot{animation:dotJump 1.2s ease-in-out infinite}.window-dot.red{animation-delay:0s}.window-dot.yellow{animation-delay:.18s}.window-dot.green{animation-delay:.36s}
 .hero{margin:38px 5% 30px;padding:clamp(35px,6vw,70px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 85% 20%,#16466b 0,transparent 35%),linear-gradient(135deg,#142d4d,#101c32 60%,#080f1e)}
@@ -21,7 +21,7 @@ main{margin-left:245px;min-height:100vh;position:relative;z-index:1}.topbar{padd
 .tip,.about{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:20px}.tip{border-left:4px solid var(--blue)}.tip h3{color:var(--blue);margin:0 0 5px}.tip p,.about p{color:#bdcce0;margin:0}
 footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--line);margin-top:40px}
 @media(max-width:760px){.sidebar{position:relative;width:100%;height:auto;padding:15px}.logo{margin:3px 0 13px}.menu-title,.sidebar-note{display:none}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.menu-link{font-size:13px;padding:9px}main{margin-left:0}.hero{margin:22px 4%;padding:35px 22px}.section{margin:30px 4%}.topbar{padding:13px 4%}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.window-dot{animation:none!important}#rainCanvas{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.window-dot{animation:none!important}}
 </style></head><body>
 <canvas id="rainCanvas" aria-hidden="true"></canvas>
 <aside class="sidebar"><a class="logo" href="index.html">PYTHONEER</a><p class="menu-title">LEARNING MENU</p>
@@ -47,7 +47,7 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
 <script>
 (() => {
  const canvas = document.getElementById("rainCanvas");
- if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ if (!canvas) return;
  const ctx = canvas.getContext("2d");
  if (!ctx) return;
 
@@ -59,7 +59,7 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
  let dropNumber = 0;
  const falling = [];
  const stuck = [];
- const spawnEvery = 280;
+ const spawnEvery = 190;
  const maxStuck = 36;
 
  function resize() {
@@ -77,14 +77,14 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
   const patternPosition = dropNumber % 12;
   const shouldStick = patternPosition >= 10;
   dropNumber += 1;
-  const radius = 2.4 + Math.random() * 2.1;
+  const radius = 5 + Math.random() * 3;
   falling.push({
    x: Math.random() * width,
    y: startOnScreen ? Math.random() * height : -15 - Math.random() * 70,
    radius,
-   length: radius * (2.8 + Math.random() * 1.1),
-   speed: 260 + Math.random() * 260,
-   alpha: 0.38 + Math.random() * 0.32,
+   length: radius * (3.2 + Math.random() * 1.2),
+   speed: 220 + Math.random() * 220,
+   alpha: 0.72 + Math.random() * 0.22,
    shouldStick,
    stopAt: height * (0.18 + Math.random() * 0.64)
   });
@@ -93,9 +93,13 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
  function drawDrop(drop) {
   ctx.save();
   ctx.translate(drop.x, drop.y);
-  ctx.fillStyle = "rgba(56,189,248," + drop.alpha + ")";
-  ctx.shadowColor = "rgba(56,189,248,0.45)";
-  ctx.shadowBlur = 7;
+  const gradient = ctx.createLinearGradient(0, -drop.length * 0.6, 0, drop.length * 0.55);
+  gradient.addColorStop(0, "rgba(186,230,253," + drop.alpha + ")");
+  gradient.addColorStop(0.45, "rgba(56,189,248," + drop.alpha + ")");
+  gradient.addColorStop(1, "rgba(14,165,233," + drop.alpha + ")");
+  ctx.fillStyle = gradient;
+  ctx.shadowColor = "rgba(56,189,248,0.85)";
+  ctx.shadowBlur = 12;
   ctx.beginPath();
   ctx.moveTo(0, -drop.length * 0.58);
   ctx.bezierCurveTo(drop.radius * 1.25, -drop.length * 0.12, drop.radius * 1.3, drop.length * 0.28, 0, drop.length * 0.52);
