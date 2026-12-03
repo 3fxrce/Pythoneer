@@ -11,6 +11,7 @@ a{color:inherit}.sidebar{width:245px;height:100vh;position:fixed;inset:0 auto 0 
 nav{display:grid;gap:7px}.menu-link{padding:12px;text-decoration:none;color:#c1cede;border-radius:9px;transition:.2s}.menu-link:hover,.menu-link.active{background:#1e3655;color:var(--blue)}
 .sidebar-note{margin-top:auto;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:13px}
 main{margin-left:245px;min-height:100vh}.topbar{padding:16px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #1c304b;color:var(--muted);font-size:14px}.status{color:#86efac;background:#123a37;padding:6px 11px;border-radius:30px;font-size:12px}
+.topbar-right{display:flex;align-items:center;gap:14px}.window-dots{display:flex;align-items:center;gap:7px}.window-dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 1px 2px #0005}.window-dot.red{background:#ff5f57}.window-dot.yellow{background:#febc2e}.window-dot.green{background:#28c840}
 .hero{margin:38px 5% 30px;padding:clamp(35px,6vw,70px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 85% 20%,#16466b 0,transparent 35%),linear-gradient(135deg,#142d4d,#101c32 60%,#080f1e)}
 .eyebrow{color:var(--blue);font-weight:bold;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.13;margin:18px 0}.hero h1 span{color:var(--blue)}.hero p{max-width:610px;color:#c4d1e2;font-size:17px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{display:inline-block;background:#0284c7;color:white;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:bold;transition:.2s}.btn:hover{background:#0369a1;transform:translateY(-2px)}.btn.secondary{background:transparent;border:1px solid #52708f}
@@ -28,7 +29,7 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
 <a class="menu-link" href="codelab.html">💻 Code Lab</a><a class="menu-link" href="quizzes.html">🧠 Quizzes</a>
 <a class="menu-link" href="pro.html">⭐ Pythoneer Pro</a><a class="menu-link" href="#about">ℹ️ About</a></nav>
 <div class="sidebar-note">💡 Small steps make big progress. Keep learning and keep building!</div></aside>
-<main><div class="topbar"><span>Your beginner-friendly coding hub</span><span class="status">● Ready when you are</span></div>
+<main><div class="topbar"><span>Your beginner-friendly coding hub</span><div class="topbar-right"><span class="status">● Ready when you are</span><div class="window-dots" aria-label="Decorative red, yellow and green circles"><span class="window-dot red"></span><span class="window-dot yellow"></span><span class="window-dot green"></span></div></div></div>
 <section class="hero"><span class="eyebrow">WELCOME TO PYTHONEER</span><h1>Learn to code.<br><span>Create something amazing.</span></h1>
 <p>Start with the basics, practise what you learn, and build your confidence one lesson at a time. No experience needed.</p>
 <div class="actions"><a class="btn" href="python.html">Start learning Python →</a><a class="btn secondary" href="codelab.html">Open Code Lab</a></div></section>
