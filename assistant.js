@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const API_URL = "https://YOUR-CLOUDFLARE-WORKER-URL.workers.dev/chat";
+const API_URL = "https://pythoneer-ai.joshuapatten876.workers.dev/chat";
 const css = "#pythoneer-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:9998;border:1px solid #7dd3fc;background:linear-gradient(135deg,#0284c7,#1d4ed8);color:#fff;border-radius:999px;padding:14px 19px;font:700 14px Arial;box-shadow:0 10px 35px #0007;cursor:pointer}"+
 "#pythoneer-ai-launcher:hover{filter:brightness(1.12);transform:translateY(-2px)}"+
 "#pythoneer-ai-panel{position:fixed;right:22px;bottom:84px;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100vh - 120px));z-index:9999;display:none;flex-direction:column;overflow:hidden;background:#0b172a;color:#f8fbff;border:1px solid #315071;border-radius:18px;box-shadow:0 22px 70px #0009;font-family:Arial}"+
