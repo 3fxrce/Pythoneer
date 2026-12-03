@@ -31,9 +31,9 @@ const instructions=[
 "If asked about subscriptions or payments, explain that Pythoneer Pro payment setup may not be active and direct them to the site owner and a parent or guardian.",
 "Stay focused on learning and using Pythoneer. Be encouraging, accurate, and honest when unsure."
 ].join(" ");
-let apiResponse;try{apiResponse=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-6.2-astra",instructions,input:messages,max_output_tokens:500})});}catch{return json({error:"The AI service could not be reached. Please try again."},502,headers);}
+let apiResponse;try{apiResponse=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-6-luna",instructions,input:messages,max_output_tokens:500})});}catch{return json({error:"The AI service could not be reached. Please try again."},502,headers);}
 const result=await apiResponse.json().catch(()=>({}));
-if(!apiResponse.ok)return json({error:"The AI service returned an error. Please try again later."},502,headers);
+if(!apiResponse.ok){const detail=result&&result.error&&typeof result.error.message==="string"?result.error.message:"No explanation was provided.";return json({error:"OpenAI API error ("+apiResponse.status+"): "+detail.slice(0,240)},502,headers);}
 let reply="";if(Array.isArray(result.output)){for(const item of result.output){if(item.type!=="message"||!Array.isArray(item.content))continue;for(const part of item.content){if(part.type==="output_text"&&typeof part.text==="string")reply+=part.text;}}}
 if(!reply.trim())return json({error:"The AI returned an empty answer. Please try again."},502,headers);
 return json({reply:reply.trim()},200,headers);
