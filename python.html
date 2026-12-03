@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080f1e"><meta name="description" content="Beginner-friendly Python lessons from Pythoneer."><title>Pythoneer | Python Basics</title><link rel="icon" type="image/png" href="favicon.png.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f1e;color:white;font-family:Arial,sans-serif;line-height:1.65}header{background:#101c32;border-bottom:1px solid #263b59;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:22px;font-weight:bold;color:#38bdf8;text-decoration:none}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#dbeafe;text-decoration:none;font-size:14px}nav a:hover{color:#38bdf8}.hero{text-align:center;padding:55px 20px;background:linear-gradient(135deg,#142d4d,#080f1e)}.hero h1{font-size:clamp(35px,5vw,48px);margin:8px}.hero h1 span{color:#38bdf8}.hero p{color:#b8c5d8;max-width:650px;margin:12px auto}.wrap{max-width:900px;margin:auto;padding:30px 20px}.intro,.lesson{background:#14243d;border:1px solid #263b59;border-radius:13px;padding:22px;margin:18px 0}.intro{background:#101c32}.lesson h2{color:#38bdf8;margin-top:0}pre{background:#070d18;color:#a5e3ff;border:1px solid #263b59;border-radius:9px;padding:16px;overflow-x:auto}.note{color:#b8c5d8}.try{background:#102c43;border-left:4px solid #38bdf8;padding:14px;border-radius:8px;margin-top:15px}.btn{display:inline-block;background:#0284c7;color:white;text-decoration:none;padding:11px 17px;border-radius:8px;font-weight:bold;margin:8px 8px 0 0}.btn:hover{background:#0369a1}footer{text-align:center;padding:25px;color:#8296af;border-top:1px solid #263b59;margin-top:30px}@media(max-width:600px){header{justify-content:center}nav{justify-content:center;gap:10px}}
+</style></head><body>
+<header><a class="logo" href="index.html">PYTHONEER</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="html.html">HTML &amp; CSS</a><a href="codelab.html">Code Lab</a><a href="quizzes.html">Quizzes</a><a href="pro.html">Pro</a></nav></header>
+<section class="hero"><p>YOUR FIRST PROGRAMMING LANGUAGE</p><h1>Learn <span>Python</span></h1><p>Start from the beginning. Read a lesson, understand the example, then try it yourself in Code Lab.</p><a class="btn" href="codelab.html">Practise in Code Lab →</a></section>
+<main class="wrap">
+<section class="intro"><h2>How to use these lessons</h2><p class="note">Work through the lessons in order. You do not need to memorise everything immediately. Try changing the examples and see what happens.</p></section>
+<section class="lesson"><h2>Lesson 1: Your first Python command</h2><p>Python displays messages using <strong>print()</strong>. The message goes inside the brackets.</p><pre><code>print("Hello, World!")
+print("Welcome to Pythoneer!")</code></pre><p class="note">The text inside quotation marks is what Python displays.</p><div class="try"><strong>Try it:</strong> Change the message to something you want your program to say.</div></section>
+<section class="lesson"><h2>Lesson 2: Variables</h2><p>A variable stores information so you can use it later.</p><pre><code>name = "Alex"
+age = 13
+
+print(name)
+print(age)</code></pre><p class="note">Here, name stores text and age stores a number. You can choose your own values.</p></section>
+<section class="lesson"><h2>Lesson 3: Getting input</h2><p>The <strong>input()</strong> command asks the person using your program to type something.</p><pre><code>name = input("What is your name? ")
+print("Hello, " + name)</code></pre><p class="note">The answer typed by the user is stored in the variable called name.</p></section>
+<section class="lesson"><h2>Lesson 4: Making decisions with if and else</h2><p>An <strong>if</strong> statement checks a condition. The <strong>else</strong> part runs when that condition is not true.</p><pre><code>age = 15
+
+if age >= 13:
+    print("You can join.")
+else:
+    print("You cannot join yet.")</code></pre><p class="note">The indented lines belong to their if or else section. In Python, indentation matters.</p></section>
+<section class="lesson"><h2>Lesson 5: Repeating with a loop</h2><p>A <strong>for</strong> loop repeats instructions. This example prints the numbers 1 to 5.</p><pre><code>for number in range(1, 6):
+    print(number)</code></pre><p class="note">The final number in range() is not included, so range(1, 6) stops at 5.</p></section>
+<section class="lesson"><h2>Ready to practise?</h2><p>Try the examples in Code Lab, then take the quiz to check what you have learned.</p><a class="btn" href="codelab.html">Open Code Lab</a><a class="btn" href="quizzes.html">Take the Quiz</a></section>
+</main><footer>© 2026 Pythoneer · Learn. Practise. Create.</footer></body></html>
