@@ -34,6 +34,14 @@ button.wrong-answer { background:#991b1b; border-color:#f87171; }
 .back { display:inline-block; margin-top:25px; color:#38bdf8; text-decoration:none; }
 .back:hover { text-decoration:underline; }
 [hidden] { display:none !important; }
+ .stats { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.stat { background:#0d1b30; border:1px solid #315071; border-radius:10px; padding:12px 18px; min-width:120px; }
+.stat strong { display:block; color:#facc15; font-size:22px; margin-bottom:4px; }
+.stat span { color:#b8cce5; font-size:12px; }
+.badges { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:14px 0 4px; }
+.badge { background:#0d1b30; border:1px solid #315071; border-radius:10px; padding:10px 12px; font-size:13px; color:#dbeafe; }
+.badge.locked { opacity:.42; filter:grayscale(1); }
+.reward { color:#facc15; font-weight:bold; margin:8px 0; }
 @media(max-width:600px) { .container{margin:22px auto;padding:14px;} .card{padding:20px;} .level-grid{grid-template-columns:1fr;} .level-card{min-height:115px;} }
 </style>
 </head>
@@ -44,6 +52,12 @@ button.wrong-answer { background:#991b1b; border-color:#f87171; }
     <section id="levelScreen">
       <h2>Python Coding Quizzes</h2>
       <p class="intro">Choose your difficulty. Start with Easy, practise your skills in Medium, or challenge yourself with Hard!</p>
+      <div class="stats">
+        <div class="stat"><strong id="xpTotal">0</strong><span>TOTAL XP</span></div>
+        <div class="stat"><strong id="badgeTotal">0/4</strong><span>BADGES EARNED</span></div>
+      </div>
+      <h3>🏆 Your Achievements</h3>
+      <div id="badgeShelf" class="badges" aria-live="polite"></div>
       <div class="level-grid">
         <button class="level-card easy" onclick="startQuiz('easy')"><strong>🟢 EASY</strong><span>Python basics<br>5 questions</span></button>
         <button class="level-card medium" onclick="startQuiz('medium')"><strong>🟡 MEDIUM</strong><span>Conditions, loops and lists<br>5 questions</span></button>
@@ -58,6 +72,7 @@ button.wrong-answer { background:#991b1b; border-color:#f87171; }
       <h3 id="question"></h3>
       <div id="answers"></div>
       <p id="feedback" aria-live="polite"></p>
+      <p id="rewardMessage" class="reward" aria-live="polite"></p>
       <button id="next" onclick="nextQuestion()" hidden>Next Question</button>
       <h3 id="score"></h3>
       <button id="restart" onclick="startQuiz(selectedLevel)" hidden>Try Again</button>
@@ -107,6 +122,62 @@ let current = 0;
 let points = 0;
 let answered = false;
 let advanceTimer = null;
+const STORAGE_KEY = "pythoneerQuizRewardsV1";
+const badgeDefinitions = [
+  { id:"first", icon:"🌱", name:"First Steps", detail:"Complete your first quiz." },
+  { id:"perfect", icon:"⭐", name:"Perfect Score", detail:"Get 5 out of 5 in any level." },
+  { id:"explorer", icon:"🧭", name:"Quiz Explorer", detail:"Complete all three levels." },
+  { id:"hard", icon:"🏆", name:"Python Master", detail:"Get a perfect score on Hard." }
+];
+let rewardData = loadRewards();
+let newlyEarnedBadges = [];
+
+function loadRewards() {
+  const empty = { xp:0, completed:[], badges:[] };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!saved || typeof saved !== "object") return empty;
+    return {
+      xp: Number.isFinite(saved.xp) && saved.xp >= 0 ? saved.xp : 0,
+      completed: Array.isArray(saved.completed) ? saved.completed.filter(x => ["easy","medium","hard"].includes(x)) : [],
+      badges: Array.isArray(saved.badges) ? saved.badges.filter(x => badgeDefinitions.some(b => b.id === x)) : []
+    };
+  } catch (error) {
+    return empty;
+  }
+}
+
+function saveRewards() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rewardData)); } catch (error) {}
+  updateRewardsDisplay();
+}
+
+function awardBadge(id) {
+  if (!rewardData.badges.includes(id)) {
+    rewardData.badges.push(id);
+    const badge = badgeDefinitions.find(item => item.id === id);
+    if (badge) newlyEarnedBadges.push(badge.name);
+  }
+}
+
+function updateRewardsDisplay() {
+  const xp = document.getElementById("xpTotal");
+  const total = document.getElementById("badgeTotal");
+  const shelf = document.getElementById("badgeShelf");
+  if (!xp || !total || !shelf) return;
+  xp.textContent = rewardData.xp;
+  total.textContent = rewardData.badges.length + "/" + badgeDefinitions.length;
+  shelf.innerHTML = "";
+  badgeDefinitions.forEach(badge => {
+    const earned = rewardData.badges.includes(badge.id);
+    const item = document.createElement("div");
+    item.className = "badge" + (earned ? "" : " locked");
+    item.title = badge.detail;
+    item.textContent = badge.icon + " " + badge.name + (earned ? " ✓" : " 🔒");
+    shelf.appendChild(item);
+  });
+}
+updateRewardsDisplay();
 
 function startQuiz(level) {
   if (advanceTimer) clearTimeout(advanceTimer);
@@ -115,6 +186,7 @@ function startQuiz(level) {
   questions = quizLevels[level].questions;
   current = 0;
   points = 0;
+  newlyEarnedBadges = [];
   document.getElementById("levelScreen").hidden = true;
   document.getElementById("quizScreen").hidden = false;
   document.getElementById("levelName").textContent = quizLevels[level].name;
@@ -135,6 +207,7 @@ function showQuestion() {
   const feedback = document.getElementById("feedback");
   feedback.textContent = "";
   feedback.className = "";
+  document.getElementById("rewardMessage").textContent = "";
   document.getElementById("next").hidden = true;
   document.getElementById("score").textContent = "";
   document.getElementById("restart").hidden = true;
@@ -160,10 +233,13 @@ function checkAnswer(index) {
   if (index === question.correct) {
     answered = true;
     points++;
+    rewardData.xp += 10;
+    saveRewards();
     buttons.forEach((button,i) => {
       button.disabled = true;
       if (i === question.correct) button.classList.add("correct-answer");
     });
+    document.getElementById("rewardMessage").textContent = "+10 XP earned!";
     feedback.textContent = "✓ Correct! " + question.explanation + " Moving to the next question...";
     feedback.className = "good";
     advanceTimer = setTimeout(() => {
@@ -189,12 +265,32 @@ function nextQuestion() {
 }
 
 function finishQuiz() {
+  const rewards = [];
+  if (!rewardData.completed.includes(selectedLevel)) {
+    rewardData.completed.push(selectedLevel);
+    rewardData.xp += 20;
+    rewards.push("+20 XP level completion bonus");
+  }
+  if (points === questions.length) {
+    rewardData.xp += 15;
+    rewards.push("+15 XP perfect score bonus");
+  }
+  if (rewardData.completed.length >= 1) awardBadge("first");
+  if (points === questions.length) awardBadge("perfect");
+  if (["easy","medium","hard"].every(level => rewardData.completed.includes(level))) awardBadge("explorer");
+  if (selectedLevel === "hard" && points === questions.length) awardBadge("hard");
+  saveRewards();
+
   document.getElementById("question").textContent = "Level Completed!";
   document.getElementById("answers").innerHTML = "";
   document.getElementById("progress").textContent = "You completed the " + selectedLevel + " quiz!";
   const feedback = document.getElementById("feedback");
   feedback.textContent = points === questions.length ? "Perfect score! Amazing work!" : "Great effort! Keep practising to improve your score.";
   feedback.className = "good";
+  const rewardLines = [];
+  if (rewards.length) rewardLines.push(rewards.join(" • "));
+  if (newlyEarnedBadges.length) rewardLines.push("🎉 New badge: " + newlyEarnedBadges.join(", "));
+  document.getElementById("rewardMessage").textContent = rewardLines.length ? rewardLines.join(" | ") : "Keep going to earn more XP and badges!";
   document.getElementById("next").hidden = true;
   document.getElementById("score").textContent = "Your score: " + points + " / " + questions.length;
   document.getElementById("restart").hidden = false;
