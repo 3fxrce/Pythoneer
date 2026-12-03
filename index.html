@@ -21,204 +21,240 @@
             color: white;
         }
 
-        /* NAVIGATION */
+        /* SIDEBAR */
 
-        header {
+        .sidebar {
+            width: 245px;
+            height: 100vh;
             background: #101c32;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 18px;
-            border-bottom: 1px solid #263b59;
-            position: sticky;
+            border-right: 1px solid #263b59;
+            position: fixed;
             top: 0;
+            left: 0;
+            padding: 30px 18px;
+            display: flex;
+            flex-direction: column;
             z-index: 100;
         }
 
         .logo {
-            color: #38bdf8;
             font-size: 25px;
             font-weight: bold;
+            color: #38bdf8;
             text-decoration: none;
-            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 45px;
         }
 
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
+        .menu-title {
+            color: #71849f;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 12px 15px;
         }
 
-        nav a {
-            color: #dbeafe;
+        .sidebar a.menu-link {
+            display: block;
+            color: #c1cede;
             text-decoration: none;
-            padding: 11px 14px;
-            border-radius: 7px;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
             transition: 0.2s;
         }
 
-        nav a:hover {
+        .sidebar a.menu-link:hover {
             background: #1e3655;
             color: #38bdf8;
+            transform: translateX(4px);
         }
 
-        a:focus-visible {
-            outline: 2px solid #38bdf8;
-            outline-offset: 3px;
+        .sidebar .bottom-text {
+            margin-top: auto;
+            color: #71849f;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            margin-left: 245px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1c304b;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .topbar p {
+            color: #aab8cc;
+            margin: 0;
+        }
+
+        .status {
+            background: #123a37;
+            color: #4ade80;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
         }
 
         /* HERO */
 
         .hero {
-            text-align: center;
-            padding: 110px 20px;
-            background: linear-gradient(135deg, #101c32, #080f1e);
+            margin: 50px 5%;
+            padding: 75px 45px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #142d4d, #101c32, #080f1e);
+            border: 1px solid #263b59;
+        }
+
+        .welcome {
+            color: #38bdf8;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
         }
 
         .hero h1 {
-            font-size: 50px;
+            font-size: 48px;
+            margin: 20px 0;
             line-height: 1.2;
-            margin-bottom: 20px;
         }
 
-        .hero span {
+        .hero h1 span {
             color: #38bdf8;
         }
 
         .hero p {
             color: #b8c5d8;
-            font-size: 18px;
-            line-height: 1.6;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 550px;
         }
 
-        .btn {
+        .button {
             display: inline-block;
             background: #0284c7;
             color: white;
-            padding: 14px 25px;
-            border-radius: 8px;
+            padding: 14px 23px;
+            margin-top: 20px;
             text-decoration: none;
-            margin: 12px 6px;
+            border-radius: 8px;
             transition: 0.2s;
         }
 
-        .btn:hover {
+        .button:hover {
             background: #0369a1;
             transform: translateY(-3px);
         }
 
-        .btn.secondary {
-            background: #1e3655;
+        /* LEARNING GUIDE */
+
+        .learning {
+            margin: 50px 5%;
+            padding-bottom: 40px;
         }
 
-        /* COURSES */
-
-        .courses {
-            padding: 65px 8%;
-            text-align: center;
+        .learning h2 {
+            font-size: 27px;
         }
 
-        .courses h2,
-        .about h2 {
-            font-size: 30px;
-        }
-
-        .subtitle {
+        .learning p {
             color: #aab8cc;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        .cards {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-            margin-top: 40px;
-        }
-
-        .card {
+        .tip {
             background: #14243d;
-            padding: 30px;
-            border-radius: 12px;
             border: 1px solid #263b59;
-            transition: 0.25s;
-            text-align: left;
+            border-left: 4px solid #38bdf8;
+            border-radius: 10px;
+            padding: 22px;
+            margin-top: 25px;
         }
 
-        .card:hover {
-            border-color: #38bdf8;
-            transform: translateY(-6px);
-        }
-
-        .card .icon {
-            font-size: 35px;
-        }
-
-        .card h3 {
+        .tip h3 {
             color: #38bdf8;
+            margin-top: 0;
         }
-
-        .card p {
-            color: #c1cede;
-            line-height: 1.6;
-            min-height: 48px;
-        }
-
-        /* ABOUT */
 
         .about {
-            padding: 65px 8%;
-            text-align: center;
+            margin: 30px 5%;
+            padding: 30px;
             background: #101c32;
+            border-radius: 12px;
         }
 
         .about p {
-            color: #c1cede;
-            max-width: 650px;
-            margin: auto;
+            color: #b8c5d8;
             line-height: 1.8;
         }
 
-        /* FOOTER */
-
         footer {
-            background: #080f1e;
-            text-align: center;
+            margin-top: 50px;
             padding: 25px;
-            color: #aab8cc;
+            text-align: center;
+            color: #71849f;
+            border-top: 1px solid #263b59;
         }
 
+        /* MOBILE DESIGN */
+
         @media (max-width: 700px) {
-            header {
-                justify-content: center;
-                text-align: center;
-                padding: 18px 5%;
-            }
 
-            nav {
-                justify-content: center;
+            .sidebar {
                 width: 100%;
+                height: auto;
+                position: relative;
+                padding: 18px 12px;
             }
 
-            nav a {
-                padding: 9px;
-                font-size: 14px;
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .menu-title,
+            .bottom-text {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+
+            .sidebar a.menu-link {
+                padding: 10px;
+                margin: 0;
+                font-size: 13px;
+            }
+
+            main {
+                margin-left: 0;
             }
 
             .hero {
-                padding: 75px 18px;
+                margin: 25px 4%;
+                padding: 45px 22px;
             }
 
             .hero h1 {
-                font-size: 36px;
+                font-size: 35px;
             }
 
-            .courses,
-            .about {
-                padding: 45px 6%;
+            .learning {
+                margin: 35px 5%;
             }
         }
     </style>
@@ -226,125 +262,115 @@
 
 <body>
 
-<!-- NAVIGATION BAR -->
+<!-- SIDEBAR NAVIGATION -->
 
-<header>
+<aside class="sidebar">
 
-    <a class="logo" href="#home">PYTHONEER</a>
+    <a href="index.html" class="logo">PYTHONEER</a>
 
-    <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="python.html,">Python</a>
-        <a href="html.html">HTML & CSS</a>
-        <a href="codelab.html">Code Lab</a>
-        <a href="quizzes.html">Quizzes</a>
-        <a href="#about">About</a>
+    <p class="menu-title">MAIN MENU</p>
+
+    <nav>
+        <a href="index.html" class="menu-link">🏠 Home</a>
+
+        <a href="python.html," class="menu-link">🐍 Learn Python</a>
+
+        <a href="html.html" class="menu-link">🌐 HTML & CSS</a>
+
+        <a href="codelab.html" class="menu-link">💻 Code Lab</a>
+
+        <a href="quizzes.html" class="menu-link">🧠 Quizzes</a>
+
+        <a href="#about" class="menu-link">ℹ️ About</a>
     </nav>
 
-</header>
+    <p class="bottom-text">Learn. Practise. Create. 💙</p>
 
-<!-- HOMEPAGE -->
+</aside>
 
-<section class="hero" id="home">
+<!-- MAIN PAGE -->
 
-    <h1>
-        Learn Coding.<br>
-        <span>Build Your Future.</span>
-    </h1>
+<main>
 
-    <p>
-        Welcome to Pythoneer!<br>
-        Learn programming, practise your skills
-        and build amazing things.
-    </p>
-
-    <a href="#courses" class="btn">
-        Start Learning
-    </a>
-
-    <a href="codelab.html" class="btn secondary">
-        Open Code Lab
-    </a>
-
-</section>
-
-<!-- COURSES -->
-
-<section class="courses" id="courses">
-
-    <h2>Explore Our Learning Center</h2>
-
-    <p class="subtitle">
-        Choose what you want to learn today.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🐍</div>
-            <h3>Python</h3>
-            <p>
-                Learn Python programming
-                from the very beginning.
-            </p>
-            <a href="python.html," class="btn">Start Learning</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">🌐</div>
-            <h3>HTML & CSS</h3>
-            <p>
-                Discover how to create
-                beautiful websites.
-            </p>
-            <a href="html.html" class="btn">Start Learning</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">💻</div>
-            <h3>Code Lab</h3>
-            <p>
-                Write, practise and test
-                your own code.
-            </p>
-            <a href="codelab.html" class="btn">Open Code Lab</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">🧠</div>
-            <h3>Coding Quizzes</h3>
-            <p>
-                Test your knowledge with
-                fun coding challenges.
-            </p>
-            <a href="quizzes.html" class="btn">Take Quiz</a>
-        </div>
-
+    <div class="topbar">
+        <p>Welcome to your learning dashboard</p>
+        <span class="status">● Ready to learn</span>
     </div>
 
-</section>
+    <!-- WELCOME SECTION -->
 
-<!-- ABOUT -->
+    <section class="hero">
 
-<section class="about" id="about">
+        <span class="welcome">WELCOME TO PYTHONEER</span>
 
-    <h2>About Pythoneer</h2>
+        <h1>
+            Learn Coding.<br>
+            <span>Build Your Future.</span>
+        </h1>
 
-    <p>
-        Pythoneer is a beginner-friendly coding
-        platform designed to help people learn
-        programming through lessons, practice
-        and interactive challenges.
-        Start your coding journey today!
-    </p>
+        <p>
+            Discover programming, improve your skills
+            and create amazing things.
+            Your coding journey starts here!
+        </p>
 
-</section>
+        <a href="python.html," class="button">
+            Start Learning Python →
+        </a>
 
-<!-- FOOTER -->
+    </section>
 
-<footer>
-    <p>© 2026 Pythoneer. Learn. Practise. Create.</p>
-</footer>
+    <!-- LEARNING GUIDE -->
+
+    <section class="learning">
+
+        <h2>Your Learning Dashboard</h2>
+
+        <p>
+            Use the navigation menu on the left to
+            explore everything Pythoneer has to offer.
+        </p>
+
+        <div class="tip">
+            <h3>💡 New to Coding?</h3>
+
+            <p>
+                Start with Python if you're new to programming.
+                Learn the basics, practise in Code Lab
+                and test your knowledge with quizzes.
+            </p>
+        </div>
+
+        <div class="tip">
+            <h3>🚀 Ready to Build Websites?</h3>
+
+            <p>
+                Visit HTML & CSS to discover how websites
+                are created and how you can build your own.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <h2>About Pythoneer</h2>
+
+        <p>
+            Pythoneer is a beginner-friendly coding platform
+            designed to help people learn programming
+            through lessons, practice and interactive challenges.
+        </p>
+
+    </section>
+
+    <footer>
+        © 2026 Pythoneer. Learn. Practise. Create.
+    </footer>
+
+</main>
 
 </body>
 </html>
