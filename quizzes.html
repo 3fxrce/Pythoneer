@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pythoneer | Coding Quizzes</title>
-
 <style>
+* { box-sizing: border-box; }
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -14,158 +13,119 @@ body {
     color: white;
     text-align: center;
 }
-
 header {
     background: #101c32;
     padding: 22px;
+    border-bottom: 1px solid #263b59;
 }
-
-header h2 {
-    color: #38bdf8;
-    margin: 0;
-}
-
-.container {
-    max-width: 650px;
-    margin: 50px auto;
-    padding: 25px;
-}
-
+header h2 { color: #38bdf8; margin: 0; letter-spacing: 2px; }
+.container { max-width: 680px; margin: 50px auto; padding: 25px; }
 .card {
     background: #14243d;
     border: 1px solid #263b59;
-    border-radius: 12px;
-    padding: 25px;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.22);
 }
-
-h2 {
-    color: #38bdf8;
-}
-
+h2 { color: #38bdf8; }
+#progress { color: #a9c4e5; font-size: 14px; }
+#question { line-height: 1.5; margin: 25px 0; }
 button {
     display: block;
     width: 100%;
     padding: 14px;
     margin: 12px 0;
-    background: #0284c7;
+    background: #087fbd;
     color: white;
-    border: none;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 9px;
     cursor: pointer;
     font-size: 16px;
+    transition: background .2s, transform .2s, border-color .2s;
 }
-
-button:hover {
-    background: #0369a1;
-}
-
-button:disabled {
-    cursor: default;
-    opacity: 0.8;
-}
-
+button:hover:not(:disabled) { background: #0369a1; transform: translateY(-1px); }
+button:disabled { cursor: default; opacity: 1; }
+button.correct-answer { background: #166534; border-color: #4ade80; }
+button.wrong-answer { background: #991b1b; border-color: #f87171; }
 #feedback {
-    margin: 15px;
+    min-height: 28px;
+    margin: 18px 0;
     font-weight: bold;
+    line-height: 1.5;
 }
-
+#feedback.good { color: #86efac; }
+#feedback.bad { color: #fca5a5; }
+#next, #restart { background: #0e7490; }
 .back {
     display: inline-block;
     margin-top: 25px;
     color: #38bdf8;
     text-decoration: none;
 }
+.back:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+    .container { margin: 24px auto; padding: 14px; }
+    .card { padding: 20px; }
+}
 </style>
 </head>
-
 <body>
-
-<header>
-    <h2>PYTHONEER</h2>
-</header>
-
+<header><h2>PYTHONEER</h2></header>
 <div class="container">
     <div class="card">
-
         <h2>Python Coding Quiz</h2>
         <p id="progress">Question 1 of 5</p>
-
         <h3 id="question"></h3>
-
         <div id="answers"></div>
-
-        <p id="feedback"></p>
-
-        <button id="next" onclick="nextQuestion()" hidden>
-            Next Question
-        </button>
-
+        <p id="feedback" aria-live="polite"></p>
+        <button id="next" onclick="nextQuestion()" hidden>Next Question</button>
         <h3 id="score"></h3>
-
-        <button id="restart" onclick="startQuiz()" hidden>
-            Try Again
-        </button>
-
+        <button id="restart" onclick="startQuiz()" hidden>Try Again</button>
     </div>
-
     <a href="index.html" class="back">← Back to Home</a>
 </div>
-
 <script>
-
 const questions = [
     {
         question: "What does print() do in Python?",
-        answers: [
-            "Deletes code",
-            "Displays information",
-            "Creates a website",
-            "Stops the computer"
-        ],
-        correct: 1
+        answers: ["Deletes code", "Displays information", "Creates a website", "Stops the computer"],
+        correct: 1,
+        explanation: "print() displays text or other information in the output."
     },
     {
         question: "Which symbol is used for comments in Python?",
         answers: ["//", "<!--", "#", "@"],
-        correct: 2
+        correct: 2,
+        explanation: "A # symbol starts a single-line comment in Python."
     },
     {
         question: "What does the word 'else' do?",
-        answers: [
-            "Repeats code",
-            "Runs when an if condition is false",
-            "Deletes a variable",
-            "Starts Python"
-        ],
-        correct: 1
+        answers: ["Repeats code", "Runs when an if condition is false", "Deletes a variable", "Starts Python"],
+        correct: 1,
+        explanation: "else runs its code when the matching if condition is false."
     },
     {
-        question: "Which one is a Python variable?",
-        answers: [
-            "my_name",
-            "print!",
-            "<hello>",
-            "123name!"
-        ],
-        correct: 0
+        question: "Which one is a valid Python variable name?",
+        answers: ["my_name", "print!", "<hello>", "123name!"],
+        correct: 0,
+        explanation: "my_name is valid: variable names can use letters and underscores, and cannot start with a number."
     },
     {
         question: "Which function gets information from a user?",
-        answers: [
-            "print()",
-            "input()",
-            "start()",
-            "write()"
-        ],
-        correct: 1
+        answers: ["print()", "input()", "start()", "write()"],
+        correct: 1,
+        explanation: "input() lets a program receive text entered by the user."
     }
 ];
 
 let current = 0;
 let points = 0;
 let answered = false;
+let advanceTimer = null;
 
 function startQuiz() {
+    if (advanceTimer) clearTimeout(advanceTimer);
+    advanceTimer = null;
     current = 0;
     points = 0;
     showQuestion();
@@ -173,14 +133,13 @@ function startQuiz() {
 
 function showQuestion() {
     answered = false;
-
     document.getElementById("progress").textContent =
         "Question " + (current + 1) + " of " + questions.length;
+    document.getElementById("question").textContent = questions[current].question;
 
-    document.getElementById("question").textContent =
-        questions[current].question;
-
-    document.getElementById("feedback").textContent = "";
+    const feedback = document.getElementById("feedback");
+    feedback.textContent = "";
+    feedback.className = "";
 
     document.getElementById("next").hidden = true;
     document.getElementById("score").textContent = "";
@@ -191,11 +150,9 @@ function showQuestion() {
 
     questions[current].answers.forEach((answer, index) => {
         const button = document.createElement("button");
-
+        button.type = "button";
         button.textContent = answer;
-
         button.onclick = () => checkAnswer(index);
-
         answers.appendChild(button);
     });
 }
@@ -203,67 +160,64 @@ function showQuestion() {
 function checkAnswer(index) {
     if (answered) return;
 
-    answered = true;
-
-    const correct = questions[current].correct;
+    const question = questions[current];
     const buttons = document.querySelectorAll("#answers button");
+    const feedback = document.getElementById("feedback");
 
-    buttons.forEach((button, i) => {
-        button.disabled = true;
-
-        if (i === correct) {
-            button.style.background = "#15803d";
-        }
-    });
-
-    if (index === correct) {
+    if (index === question.correct) {
+        answered = true;
         points++;
-        document.getElementById("feedback").textContent =
-            "Correct! Great job!";
-    } else {
-        document.getElementById("feedback").textContent =
-            "Not quite! The green answer is correct.";
-    }
+        buttons.forEach((button, i) => {
+            button.disabled = true;
+            if (i === question.correct) button.classList.add("correct-answer");
+        });
+        feedback.textContent = "✓ Correct! " + question.explanation + " Moving to the next question...";
+        feedback.className = "good";
 
-    document.getElementById("next").hidden = false;
-
-    if (current === questions.length - 1) {
-        document.getElementById("next").textContent = "See Results";
+        // Automatically continue after the learner has time to read the feedback.
+        advanceTimer = setTimeout(() => {
+            advanceTimer = null;
+            nextQuestion();
+        }, 1400);
     } else {
-        document.getElementById("next").textContent = "Next Question";
+        buttons[index].classList.add("wrong-answer");
+        buttons[index].disabled = true;
+        buttons[question.correct].classList.add("correct-answer");
+
+        feedback.textContent = "✗ Not quite. The correct answer is: " +
+            question.answers[question.correct] + ". " + question.explanation +
+            " Choose another answer to try again.";
+        feedback.className = "bad";
     }
 }
 
 function nextQuestion() {
     if (!answered) return;
 
+    if (advanceTimer) clearTimeout(advanceTimer);
+    advanceTimer = null;
     current++;
 
     if (current < questions.length) {
         showQuestion();
     } else {
-        document.getElementById("question").textContent =
-            "Quiz Completed!";
-
-        document.getElementById("answers").innerHTML = "";
-
-        document.getElementById("progress").textContent =
-            "All questions completed!";
-
-        document.getElementById("feedback").textContent = "";
-
-        document.getElementById("next").hidden = true;
-
-        document.getElementById("score").textContent =
-            "Your score: " + points + " / " + questions.length;
-
-        document.getElementById("restart").hidden = false;
+        finishQuiz();
     }
 }
 
+function finishQuiz() {
+    document.getElementById("question").textContent = "Quiz Completed!";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("progress").textContent = "You completed all the questions!";
+    document.getElementById("feedback").textContent = "Well done for practising Python!";
+    document.getElementById("feedback").className = "good";
+    document.getElementById("next").hidden = true;
+    document.getElementById("score").textContent =
+        "Your score: " + points + " / " + questions.length;
+    document.getElementById("restart").hidden = false;
+}
+
 startQuiz();
-
 </script>
-
 </body>
 </html>
