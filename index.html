@@ -5,7 +5,7 @@
 <title>Pythoneer | Learn to Code</title><link rel="icon" type="image/png" href="favicon.png.png">
 <style>
 :root{--bg:#080f1e;--panel:#101c32;--card:#14243d;--line:#263b59;--blue:#38bdf8;--muted:#b8c5d8}
-*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6;position:relative;isolation:isolate}#rainCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block;opacity:1;mix-blend-mode:screen}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6;position:relative;isolation:isolate}#rainCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:block;opacity:.62;mix-blend-mode:screen}
 a{color:inherit}.sidebar{width:245px;height:100vh;position:fixed;inset:0 auto 0 0;background:var(--panel);border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;z-index:5}
 .logo{font-size:25px;font-weight:bold;letter-spacing:1px;color:var(--blue);text-decoration:none;text-align:center;margin:5px 0 35px}.menu-title{color:#71849f;font-size:11px;font-weight:bold;letter-spacing:2px;margin:0 12px 12px}
 nav{display:grid;gap:7px}.menu-link{padding:12px;text-decoration:none;color:#c1cede;border-radius:9px;transition:.2s}.menu-link:hover,.menu-link.active{background:#1e3655;color:var(--blue)}
@@ -84,7 +84,7 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
    radius,
    length: radius * (3.2 + Math.random() * 1.2),
    speed: 220 + Math.random() * 220,
-   alpha: 0.72 + Math.random() * 0.22,
+   alpha: 0.62 + Math.random() * 0.25,
    shouldStick,
    stopAt: height * (0.18 + Math.random() * 0.64)
   });
@@ -99,7 +99,7 @@ footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--l
   gradient.addColorStop(1, "rgba(14,165,233," + drop.alpha + ")");
   ctx.fillStyle = gradient;
   ctx.shadowColor = "rgba(56,189,248,0.85)";
-  ctx.shadowBlur = 12;
+  ctx.shadowBlur = 15;
   ctx.beginPath();
   ctx.moveTo(0, -drop.length * 0.58);
   ctx.bezierCurveTo(drop.radius * 1.25, -drop.length * 0.12, drop.radius * 1.3, drop.length * 0.28, 0, drop.length * 0.52);
