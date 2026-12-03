@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pythoneer | Learn to Code</title>
 
-    <!-- Pythoneer Custom Icon -->
-    <link rel="icon" type="image/png" href="favicon.png.png?v=2">
+    <title>Pythoneer | Learn to Code</title>
+    <link rel="icon" type="image/png" href="favicon.png.png">
 
     <style>
         * {
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -21,39 +21,67 @@
             color: white;
         }
 
+        /* NAVIGATION */
+
         header {
             background: #101c32;
-            padding: 22px 8%;
+            padding: 20px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+            gap: 18px;
+            border-bottom: 1px solid #263b59;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        header h2 {
+        .logo {
             color: #38bdf8;
-            margin: 0;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         nav a {
-            color: white;
+            color: #dbeafe;
             text-decoration: none;
-            margin: 10px;
+            padding: 11px 14px;
+            border-radius: 7px;
+            transition: 0.2s;
         }
 
         nav a:hover {
+            background: #1e3655;
             color: #38bdf8;
         }
 
+        a:focus-visible {
+            outline: 2px solid #38bdf8;
+            outline-offset: 3px;
+        }
+
+        /* HERO */
+
         .hero {
             text-align: center;
-            padding: 100px 20px;
+            padding: 110px 20px;
             background: linear-gradient(135deg, #101c32, #080f1e);
         }
 
         .hero h1 {
-            font-size: 48px;
-            margin-bottom: 15px;
+            font-size: 50px;
+            line-height: 1.2;
+            margin-bottom: 20px;
         }
 
         .hero span {
@@ -63,6 +91,7 @@
         .hero p {
             color: #b8c5d8;
             font-size: 18px;
+            line-height: 1.6;
         }
 
         .btn {
@@ -72,38 +101,60 @@
             padding: 14px 25px;
             border-radius: 8px;
             text-decoration: none;
-            margin-top: 20px;
+            margin: 12px 6px;
             transition: 0.2s;
         }
 
         .btn:hover {
             background: #0369a1;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
+        .btn.secondary {
+            background: #1e3655;
+        }
+
+        /* COURSES */
+
         .courses {
-            padding: 55px 8%;
+            padding: 65px 8%;
             text-align: center;
+        }
+
+        .courses h2,
+        .about h2 {
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #aab8cc;
+            line-height: 1.6;
         }
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 35px;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 40px;
         }
 
         .card {
             background: #14243d;
-            padding: 28px;
+            padding: 30px;
             border-radius: 12px;
             border: 1px solid #263b59;
-            transition: 0.2s;
+            transition: 0.25s;
+            text-align: left;
         }
 
         .card:hover {
             border-color: #38bdf8;
-            transform: translateY(-4px);
+            transform: translateY(-6px);
+        }
+
+        .card .icon {
+            font-size: 35px;
         }
 
         .card h3 {
@@ -112,18 +163,62 @@
 
         .card p {
             color: #c1cede;
+            line-height: 1.6;
+            min-height: 48px;
         }
 
-        footer {
+        /* ABOUT */
+
+        .about {
+            padding: 65px 8%;
+            text-align: center;
             background: #101c32;
+        }
+
+        .about p {
+            color: #c1cede;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #080f1e;
             text-align: center;
             padding: 25px;
             color: #aab8cc;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 700px) {
+            header {
+                justify-content: center;
+                text-align: center;
+                padding: 18px 5%;
+            }
+
+            nav {
+                justify-content: center;
+                width: 100%;
+            }
+
+            nav a {
+                padding: 9px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 75px 18px;
+            }
+
             .hero h1 {
                 font-size: 36px;
+            }
+
+            .courses,
+            .about {
+                padding: 45px 6%;
             }
         }
     </style>
@@ -131,67 +226,121 @@
 
 <body>
 
-<header>
-    <h2>PYTHONEER</h2>
+<!-- NAVIGATION BAR -->
 
-    <nav>
+<header>
+
+    <a class="logo" href="#home">PYTHONEER</a>
+
+    <nav aria-label="Main navigation">
         <a href="#home">Home</a>
-        <a href="#courses">Courses</a>
+        <a href="python.html,">Python</a>
+        <a href="html.html">HTML & CSS</a>
+        <a href="codelab.html">Code Lab</a>
+        <a href="quizzes.html">Quizzes</a>
         <a href="#about">About</a>
     </nav>
+
 </header>
 
+<!-- HOMEPAGE -->
+
 <section class="hero" id="home">
+
     <h1>
         Learn Coding.<br>
         <span>Build Your Future.</span>
     </h1>
 
-    <p>Your journey into programming starts here.</p>
+    <p>
+        Welcome to Pythoneer!<br>
+        Learn programming, practise your skills
+        and build amazing things.
+    </p>
 
-    <a href="#courses" class="btn">Explore Courses</a>
+    <a href="#courses" class="btn">
+        Start Learning
+    </a>
+
+    <a href="codelab.html" class="btn secondary">
+        Open Code Lab
+    </a>
+
 </section>
 
+<!-- COURSES -->
+
 <section class="courses" id="courses">
-    <h2>Explore Our Courses</h2>
+
+    <h2>Explore Our Learning Center</h2>
+
+    <p class="subtitle">
+        Choose what you want to learn today.
+    </p>
 
     <div class="cards">
 
         <div class="card">
+            <div class="icon">🐍</div>
             <h3>Python</h3>
-            <p>Learn Python programming from the beginning.</p>
-            <a href="python.html" class="btn">Explore</a>
+            <p>
+                Learn Python programming
+                from the very beginning.
+            </p>
+            <a href="python.html," class="btn">Start Learning</a>
         </div>
 
         <div class="card">
+            <div class="icon">🌐</div>
             <h3>HTML & CSS</h3>
-            <p>Learn how to create beautiful websites.</p>
-            <a href="html.html" class="btn">Explore</a>
+            <p>
+                Discover how to create
+                beautiful websites.
+            </p>
+            <a href="html.html" class="btn">Start Learning</a>
         </div>
 
         <div class="card">
+            <div class="icon">💻</div>
             <h3>Code Lab</h3>
-            <p>Practise writing and testing your code.</p>
-            <a href="codelab.html" class="btn">Explore</a>
+            <p>
+                Write, practise and test
+                your own code.
+            </p>
+            <a href="codelab.html" class="btn">Open Code Lab</a>
         </div>
 
         <div class="card">
+            <div class="icon">🧠</div>
             <h3>Coding Quizzes</h3>
-            <p>Test your knowledge with fun challenges.</p>
-            <a href="quizzes.html" class="btn">Explore</a>
+            <p>
+                Test your knowledge with
+                fun coding challenges.
+            </p>
+            <a href="quizzes.html" class="btn">Take Quiz</a>
         </div>
 
     </div>
+
 </section>
 
-<section class="courses" id="about">
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
     <h2>About Pythoneer</h2>
 
     <p>
-        We help beginners learn programming through lessons,
-        practice and challenges.
+        Pythoneer is a beginner-friendly coding
+        platform designed to help people learn
+        programming through lessons, practice
+        and interactive challenges.
+        Start your coding journey today!
     </p>
+
 </section>
+
+<!-- FOOTER -->
 
 <footer>
     <p>© 2026 Pythoneer. Learn. Practise. Create.</p>
