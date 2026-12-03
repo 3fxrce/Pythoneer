@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1e">
+<title>Pythoneer | Student Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 80% 0%,rgba(14,116,180,.2),transparent 35%),#080f1e}
+header{padding:22px 5%;background:#101c32;border-bottom:1px solid #263b59;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px;color:#38bdf8;text-decoration:none}
+nav{display:flex;gap:10px;flex-wrap:wrap}nav a,.btn{color:#dbeafe;text-decoration:none;padding:10px 14px;border:1px solid #315071;border-radius:9px;background:#14243d;font-weight:bold;font-size:14px}
+nav a:hover,.btn:hover{border-color:#38bdf8;color:#7dd3fc}
+main{max-width:1100px;margin:35px auto;padding:0 20px 50px}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}h1 span{color:#38bdf8}.sub{color:#b8cce5;margin:0 0 26px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.panel{background:linear-gradient(145deg,#14243d,#101c32);border:1px solid #263b59;border-radius:16px;padding:22px;box-shadow:0 14px 38px #0003}
+.panel h2{margin:0 0 15px;color:#7dd3fc;font-size:19px}
+.big{font-size:38px;font-weight:800;color:#facc15;line-height:1.2}.small{font-size:13px;color:#b8cce5}
+.track{height:12px;background:#081526;border:1px solid #315071;border-radius:20px;overflow:hidden;margin:13px 0 8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#0284c7,#38bdf8);border-radius:20px;transition:width .3s}
+.level{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #263b59}.level:last-child{border:0}.tag{font-size:12px;padding:5px 9px;border-radius:20px;background:#263b59;color:#cbd5e1}.done{background:#14532d;color:#bbf7d0}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.badge{padding:13px;border:1px solid #315071;background:#0d1b30;border-radius:11px;color:#dbeafe}.badge.locked{opacity:.4;filter:grayscale(1)}.badge strong{display:block;margin-top:5px}.badge span{font-size:12px;color:#b8cce5}
+.goal{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.goal button{border:0;border-radius:9px;background:#0284c7;color:white;padding:12px 15px;font-weight:bold;cursor:pointer}.goal button:hover{background:#0369a1}.goal button:disabled{background:#166534;cursor:default}
+.notice{margin-top:18px;color:#8da5c2;font-size:12px;line-height:1.5}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header{padding:17px 20px}.badges{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">PYTHONEER</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="python.html">Lessons</a><a href="quizzes.html">Quizzes</a><a href="codelab.html">Code Lab</a></nav></header>
+<main>
+<h1>Your <span>Student Dashboard</span></h1>
+<p class="sub">Your learning progress, quiz achievements and XP — all in one place.</p>
+<div class="grid">
+<section class="panel">
+<h2>⚡ Your XP</h2><div class="big" id="xp">0 XP</div><p class="small" id="rank">Coding beginner · Keep learning!</p>
+<div class="track"><div class="fill" id="xpFill"></div></div><p class="small" id="xpNext">0 / 100 XP towards your next level</p>
+</section>
+<section class="panel">
+<h2>📚 Quiz progress</h2><div class="big" id="completedCount">0/3</div><p class="small">Difficulty levels completed</p>
+<div class="track"><div class="fill" id="quizFill"></div></div>
+<div id="levels"></div>
+</section>
+<section class="panel">
+<h2>🏆 Your badge collection</h2><div class="badges" id="badges"></div>
+<p class="small" id="badgeCount" style="margin-bottom:0"></p>
+</section>
+<section class="panel">
+<h2>🎯 Daily learning goal</h2><p class="small">Try to complete one lesson or quiz each day.</p>
+<div class="goal"><button id="goalButton" type="button">Mark today's goal complete</button><span class="small" id="goalStatus" aria-live="polite"></span></div>
+<p class="notice">Your goal check-in is saved in this browser. It is a reminder, not an automatic lesson tracker.</p>
+</section>
+</div>
+<p class="notice">Your XP, badges and progress are stored in this browser. They may not appear on another device or browser. Clearing browser data can reset them.</p>
+</main>
+<script>
+const STORAGE_KEY="pythoneerQuizRewardsV1";
+const GOAL_KEY="pythoneerDailyGoalV1";
+const badgeDefinitions=[
+{id:"first",icon:"🌱",name:"First Steps",detail:"Complete your first quiz."},
+{id:"perfect",icon:"⭐",name:"Perfect Score",detail:"Get 5 out of 5 in any level."},
+{id:"explorer",icon:"🧭",name:"Quiz Explorer",detail:"Complete all three levels."},
+{id:"hard",icon:"🏆",name:"Python Master",detail:"Get a perfect score on Hard."}
+];
+let rewards={xp:0,completed:[],badges:[]};
+try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+ if(saved&&typeof saved==="object")rewards={
+  xp:Number.isFinite(saved.xp)&&saved.xp>=0?saved.xp:0,
+  completed:Array.isArray(saved.completed)?saved.completed.filter(x=>["easy","medium","hard"].includes(x)):[],
+  badges:Array.isArray(saved.badges)?saved.badges.filter(x=>badgeDefinitions.some(b=>b.id===x)):[]
+ };
+}catch(e){}
+const xp=rewards.xp;
+const level=Math.floor(xp/100)+1;
+const within=xp%100;
+document.getElementById("xp").textContent=xp+" XP";
+document.getElementById("rank").textContent="Learning level "+level+" · Every 100 XP levels you up!";
+document.getElementById("xpFill").style.width=within+"%";
+document.getElementById("xpNext").textContent=within+" / 100 XP towards level "+(level+1);
+document.getElementById("completedCount").textContent=rewards.completed.length+"/3";
+document.getElementById("quizFill").style.width=(rewards.completed.length/3*100)+"%";
+const levels=document.getElementById("levels");
+[["easy","Easy"],["medium","Medium"],["hard","Hard"]].forEach(([id,name])=>{
+ const row=document.createElement("div");row.className="level";
+ const label=document.createElement("strong");label.textContent=name;
+ const status=document.createElement("span");status.className="tag"+(rewards.completed.includes(id)?" done":"");status.textContent=rewards.completed.includes(id)?"Completed ✓":"Not completed";
+ row.append(label,status);levels.appendChild(row);
+});
+const badges=document.getElementById("badges");
+badgeDefinitions.forEach(b=>{
+ const earned=rewards.badges.includes(b.id);
+ const item=document.createElement("div");item.className="badge"+(earned?"":" locked");
+ const icon=document.createElement("div");icon.textContent=b.icon;
+ const name=document.createElement("strong");name.textContent=b.name+(earned?" ✓":" 🔒");
+ const detail=document.createElement("span");detail.textContent=b.detail;
+ item.append(icon,name,detail);badges.appendChild(item);
+});
+document.getElementById("badgeCount").textContent=rewards.badges.length+" of "+badgeDefinitions.length+" badges earned";
+const today=new Date().toLocaleDateString("en-CA");
+const goalButton=document.getElementById("goalButton");
+const goalStatus=document.getElementById("goalStatus");
+function updateGoal(){
+ let savedDay="";try{savedDay=localStorage.getItem(GOAL_KEY)||"";}catch(e){}
+ const done=savedDay===today;
+ goalButton.disabled=done;
+ goalButton.textContent=done?"Today's goal completed ✓":"Mark today's goal complete";
+ goalStatus.textContent=done?"Nice work — check-in saved!":"Your daily check-in is ready.";
+}
+goalButton.addEventListener("click",()=>{
+ try{localStorage.setItem(GOAL_KEY,today);updateGoal();}
+ catch(e){goalStatus.textContent="Your browser could not save this check-in.";}
+});
+updateGoal();
+</script>
+</body>
+</html>
