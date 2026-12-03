@@ -5,7 +5,7 @@
 <title>Pythoneer | Learn to Code</title><link rel="icon" type="image/png" href="favicon.png.png">
 <style>
 :root{--bg:#080f1e;--panel:#101c32;--card:#14243d;--line:#263b59;--blue:#38bdf8;--muted:#b8c5d8}
-*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6;position:relative;isolation:isolate}body::before{content:"";position:fixed;inset:-100px 0 0;z-index:-1;pointer-events:none;opacity:.48;background-image:linear-gradient(180deg,transparent 0%,rgba(56,189,248,.65) 48%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(96,165,250,.48) 48%,transparent 100%),linear-gradient(180deg,transparent 0%,rgba(14,165,233,.55) 48%,transparent 100%);background-size:2px 34px,1px 25px,2px 42px;background-position:12px 0,42px 15px,76px 8px;background-repeat:repeat;background-size:96px 34px,127px 25px,151px 42px;animation:blueRain .85s linear infinite}@keyframes blueRain{from{background-position:12px -34px,42px -10px,76px -42px}to{background-position:12px 0,42px 15px,76px 8px}}
 a{color:inherit}.sidebar{width:245px;height:100vh;position:fixed;inset:0 auto 0 0;background:var(--panel);border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;z-index:5}
 .logo{font-size:25px;font-weight:bold;letter-spacing:1px;color:var(--blue);text-decoration:none;text-align:center;margin:5px 0 35px}.menu-title{color:#71849f;font-size:11px;font-weight:bold;letter-spacing:2px;margin:0 12px 12px}
 nav{display:grid;gap:7px}.menu-link{padding:12px;text-decoration:none;color:#c1cede;border-radius:9px;transition:.2s}.menu-link:hover,.menu-link.active{background:#1e3655;color:var(--blue)}
@@ -21,7 +21,7 @@ main{margin-left:245px;min-height:100vh}.topbar{padding:16px 5%;display:flex;jus
 .tip,.about{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:20px}.tip{border-left:4px solid var(--blue)}.tip h3{color:var(--blue);margin:0 0 5px}.tip p,.about p{color:#bdcce0;margin:0}
 footer{text-align:center;padding:25px;color:#71849f;border-top:1px solid var(--line);margin-top:40px}
 @media(max-width:760px){.sidebar{position:relative;width:100%;height:auto;padding:15px}.logo{margin:3px 0 13px}.menu-title,.sidebar-note{display:none}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.menu-link{font-size:13px;padding:9px}main{margin-left:0}.hero{margin:22px 4%;padding:35px 22px}.section{margin:30px 4%}.topbar{padding:13px 4%}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.window-dot{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.window-dot{animation:none!important}body::before{animation:none!important}}
 </style></head><body>
 <aside class="sidebar"><a class="logo" href="index.html">PYTHONEER</a><p class="menu-title">LEARNING MENU</p>
 <nav aria-label="Main navigation">
