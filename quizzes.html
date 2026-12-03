@@ -6,218 +6,200 @@
 <title>Pythoneer | Coding Quizzes</title>
 <style>
 * { box-sizing: border-box; }
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #080f1e;
-    color: white;
-    text-align: center;
-}
-header {
-    background: #101c32;
-    padding: 22px;
-    border-bottom: 1px solid #263b59;
-}
-header h2 { color: #38bdf8; margin: 0; letter-spacing: 2px; }
-.container { max-width: 680px; margin: 50px auto; padding: 25px; }
-.card {
-    background: #14243d;
-    border: 1px solid #263b59;
-    border-radius: 16px;
-    padding: 28px;
-    box-shadow: 0 15px 45px rgba(0,0,0,.22);
-}
-h2 { color: #38bdf8; }
-#progress { color: #a9c4e5; font-size: 14px; }
-#question { line-height: 1.5; margin: 25px 0; }
-button {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 12px 0;
-    background: #087fbd;
-    color: white;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background .2s, transform .2s, border-color .2s;
-}
-button:hover:not(:disabled) { background: #0369a1; transform: translateY(-1px); }
-button:disabled { cursor: default; opacity: 1; }
-button.correct-answer { background: #166534; border-color: #4ade80; }
-button.wrong-answer { background: #991b1b; border-color: #f87171; }
-#feedback {
-    min-height: 28px;
-    margin: 18px 0;
-    font-weight: bold;
-    line-height: 1.5;
-}
-#feedback.good { color: #86efac; }
-#feedback.bad { color: #fca5a5; }
-#next, #restart { background: #0e7490; }
-.back {
-    display: inline-block;
-    margin-top: 25px;
-    color: #38bdf8;
-    text-decoration: none;
-}
-.back:hover { text-decoration: underline; }
-@media (max-width: 600px) {
-    .container { margin: 24px auto; padding: 14px; }
-    .card { padding: 20px; }
-}
+body { margin:0; font-family:Arial,sans-serif; background:#080f1e; color:white; text-align:center; }
+header { background:#101c32; padding:22px; border-bottom:1px solid #263b59; }
+header h2 { color:#38bdf8; margin:0; letter-spacing:2px; }
+.container { max-width:760px; margin:45px auto; padding:22px; }
+.card { background:#14243d; border:1px solid #263b59; border-radius:16px; padding:28px; box-shadow:0 15px 45px rgba(0,0,0,.22); }
+h2 { color:#38bdf8; }
+.intro { color:#b8cce5; line-height:1.6; }
+.level-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:25px; }
+.level-card { min-height:170px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:18px 12px; border-radius:12px; border:1px solid #315071; background:#10213a; cursor:pointer; transition:.2s; }
+.level-card:hover { transform:translateY(-4px); border-color:#38bdf8; background:#183454; }
+.level-card strong { font-size:19px; margin-bottom:9px; }
+.level-card span { color:#b8cce5; font-size:13px; line-height:1.5; }
+.easy strong { color:#4ade80; } .medium strong { color:#facc15; } .hard strong { color:#f87171; }
+#progress { color:#a9c4e5; font-size:14px; }
+#levelName { color:#7dd3fc; font-size:14px; font-weight:bold; }
+#question { line-height:1.5; margin:25px 0; }
+button { display:block; width:100%; padding:14px; margin:12px 0; background:#087fbd; color:white; border:1px solid transparent; border-radius:9px; cursor:pointer; font-size:16px; transition:background .2s,transform .2s,border-color .2s; }
+button:hover:not(:disabled) { background:#0369a1; transform:translateY(-1px); }
+button:disabled { cursor:default; opacity:1; }
+button.correct-answer { background:#166534; border-color:#4ade80; }
+button.wrong-answer { background:#991b1b; border-color:#f87171; }
+#feedback { min-height:28px; margin:18px 0; font-weight:bold; line-height:1.5; }
+#feedback.good { color:#86efac; } #feedback.bad { color:#fca5a5; }
+#next,#restart,#changeLevel { background:#0e7490; }
+#changeLevel { background:#334155; }
+.back { display:inline-block; margin-top:25px; color:#38bdf8; text-decoration:none; }
+.back:hover { text-decoration:underline; }
+[hidden] { display:none !important; }
+@media(max-width:600px) { .container{margin:22px auto;padding:14px;} .card{padding:20px;} .level-grid{grid-template-columns:1fr;} .level-card{min-height:115px;} }
 </style>
 </head>
 <body>
 <header><h2>PYTHONEER</h2></header>
 <div class="container">
-    <div class="card">
-        <h2>Python Coding Quiz</h2>
-        <p id="progress">Question 1 of 5</p>
-        <h3 id="question"></h3>
-        <div id="answers"></div>
-        <p id="feedback" aria-live="polite"></p>
-        <button id="next" onclick="nextQuestion()" hidden>Next Question</button>
-        <h3 id="score"></h3>
-        <button id="restart" onclick="startQuiz()" hidden>Try Again</button>
-    </div>
-    <a href="index.html" class="back">← Back to Home</a>
-</div>
-<script>
-const questions = [
-    {
-        question: "What does print() do in Python?",
-        answers: ["Deletes code", "Displays information", "Creates a website", "Stops the computer"],
-        correct: 1,
-        explanation: "print() displays text or other information in the output."
-    },
-    {
-        question: "Which symbol is used for comments in Python?",
-        answers: ["//", "<!--", "#", "@"],
-        correct: 2,
-        explanation: "A # symbol starts a single-line comment in Python."
-    },
-    {
-        question: "What does the word 'else' do?",
-        answers: ["Repeats code", "Runs when an if condition is false", "Deletes a variable", "Starts Python"],
-        correct: 1,
-        explanation: "else runs its code when the matching if condition is false."
-    },
-    {
-        question: "Which one is a valid Python variable name?",
-        answers: ["my_name", "print!", "<hello>", "123name!"],
-        correct: 0,
-        explanation: "my_name is valid: variable names can use letters and underscores, and cannot start with a number."
-    },
-    {
-        question: "Which function gets information from a user?",
-        answers: ["print()", "input()", "start()", "write()"],
-        correct: 1,
-        explanation: "input() lets a program receive text entered by the user."
-    }
-];
+  <div class="card">
+    <section id="levelScreen">
+      <h2>Python Coding Quizzes</h2>
+      <p class="intro">Choose your difficulty. Start with Easy, practise your skills in Medium, or challenge yourself with Hard!</p>
+      <div class="level-grid">
+        <button class="level-card easy" onclick="startQuiz('easy')"><strong>🟢 EASY</strong><span>Python basics<br>5 questions</span></button>
+        <button class="level-card medium" onclick="startQuiz('medium')"><strong>🟡 MEDIUM</strong><span>Conditions, loops and lists<br>5 questions</span></button>
+        <button class="level-card hard" onclick="startQuiz('hard')"><strong>🔴 HARD</strong><span>Functions and deeper Python<br>5 questions</span></button>
+      </div>
+    </section>
 
+    <section id="quizScreen" hidden>
+      <h2>Python Coding Quiz</h2>
+      <p id="levelName"></p>
+      <p id="progress"></p>
+      <h3 id="question"></h3>
+      <div id="answers"></div>
+      <p id="feedback" aria-live="polite"></p>
+      <button id="next" onclick="nextQuestion()" hidden>Next Question</button>
+      <h3 id="score"></h3>
+      <button id="restart" onclick="startQuiz(selectedLevel)" hidden>Try Again</button>
+      <button id="changeLevel" onclick="showLevels()" hidden>Choose Another Level</button>
+    </section>
+  </div>
+  <a href="index.html" class="back">← Back to Home</a>
+</div>
+
+<script>
+const quizLevels = {
+  easy: {
+    name: "🟢 EASY LEVEL",
+    questions: [
+      { question:"What does print() do in Python?", answers:["Deletes code","Displays information","Creates a website","Stops the computer"], correct:1, explanation:"print() displays text or other information in the output." },
+      { question:"Which symbol is used for comments in Python?", answers:["//","<!--","#","@"], correct:2, explanation:"A # symbol starts a single-line comment in Python." },
+      { question:"What does the word 'else' do?", answers:["Repeats code","Runs when an if condition is false","Deletes a variable","Starts Python"], correct:1, explanation:"else runs its code when the matching if condition is false." },
+      { question:"Which one is a valid Python variable name?", answers:["my_name","print!","<hello>","123name!"], correct:0, explanation:"my_name is valid: variable names can use letters and underscores, and cannot start with a number." },
+      { question:"Which function gets information from a user?", answers:["print()","input()","start()","write()"], correct:1, explanation:"input() lets a program receive text entered by the user." }
+    ]
+  },
+  medium: {
+    name: "🟡 MEDIUM LEVEL",
+    questions: [
+      { question:"What is the result of 10 % 3 in Python?", answers:["0","1","3","3.33"], correct:1, explanation:"The % operator gives the remainder. 10 divided by 3 leaves a remainder of 1." },
+      { question:"What does range(4) produce in a for loop?", answers:["1, 2, 3, 4","0, 1, 2, 3","0, 1, 2, 3, 4","4, 3, 2, 1"], correct:1, explanation:"range(4) starts at 0 and stops before 4, so it produces 0, 1, 2, and 3." },
+      { question:"What is the value of len(['red', 'blue', 'green'])?", answers:["2","3","4","12"], correct:1, explanation:"len() counts the items in a list. This list contains three items." },
+      { question:"Which keyword lets a loop skip to its next round?", answers:["stop","break","continue","skip"], correct:2, explanation:"continue skips the rest of the current loop round and moves to the next one." },
+      { question:"What is printed by this code: x = 5; if x > 3: print('Yes')?", answers:["No","Yes","5","Nothing"], correct:1, explanation:"Since 5 is greater than 3, the if condition is true and Yes is printed." }
+    ]
+  },
+  hard: {
+    name: "🔴 HARD LEVEL",
+    questions: [
+      { question:"What does a Python function use to send a value back to the code that called it?", answers:["print","return","input","break"], correct:1, explanation:"return sends a result back from a function." },
+      { question:"What is the result of [2, 4, 6, 8][1]?", answers:["2","4","6","8"], correct:1, explanation:"Python list positions start at index 0. Index 1 is the second item, which is 4." },
+      { question:"What does this expression return: 'Python'[0]?", answers:["P","y","Python","0"], correct:0, explanation:"String indexing starts at 0, so the character at position 0 is P." },
+      { question:"Which data type stores information as key-value pairs?", answers:["list","tuple","dictionary","string"], correct:2, explanation:"A dictionary stores values under keys, such as {'name': 'Alex'}." },
+      { question:"What is the output of this code: def double(n): return n * 2; print(double(4))?", answers:["4","6","8","16"], correct:2, explanation:"double(4) returns 4 multiplied by 2, which is 8." }
+    ]
+  }
+};
+
+let selectedLevel = "easy";
+let questions = [];
 let current = 0;
 let points = 0;
 let answered = false;
 let advanceTimer = null;
 
-function startQuiz() {
-    if (advanceTimer) clearTimeout(advanceTimer);
-    advanceTimer = null;
-    current = 0;
-    points = 0;
-    showQuestion();
+function startQuiz(level) {
+  if (advanceTimer) clearTimeout(advanceTimer);
+  advanceTimer = null;
+  selectedLevel = level;
+  questions = quizLevels[level].questions;
+  current = 0;
+  points = 0;
+  document.getElementById("levelScreen").hidden = true;
+  document.getElementById("quizScreen").hidden = false;
+  document.getElementById("levelName").textContent = quizLevels[level].name;
+  showQuestion();
+}
+
+function showLevels() {
+  if (advanceTimer) clearTimeout(advanceTimer);
+  advanceTimer = null;
+  document.getElementById("quizScreen").hidden = true;
+  document.getElementById("levelScreen").hidden = false;
 }
 
 function showQuestion() {
-    answered = false;
-    document.getElementById("progress").textContent =
-        "Question " + (current + 1) + " of " + questions.length;
-    document.getElementById("question").textContent = questions[current].question;
+  answered = false;
+  document.getElementById("progress").textContent = "Question " + (current + 1) + " of " + questions.length;
+  document.getElementById("question").textContent = questions[current].question;
+  const feedback = document.getElementById("feedback");
+  feedback.textContent = "";
+  feedback.className = "";
+  document.getElementById("next").hidden = true;
+  document.getElementById("score").textContent = "";
+  document.getElementById("restart").hidden = true;
+  document.getElementById("changeLevel").hidden = true;
 
-    const feedback = document.getElementById("feedback");
-    feedback.textContent = "";
-    feedback.className = "";
-
-    document.getElementById("next").hidden = true;
-    document.getElementById("score").textContent = "";
-    document.getElementById("restart").hidden = true;
-
-    const answers = document.getElementById("answers");
-    answers.innerHTML = "";
-
-    questions[current].answers.forEach((answer, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = answer;
-        button.onclick = () => checkAnswer(index);
-        answers.appendChild(button);
-    });
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+  questions[current].answers.forEach((answer,index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(index);
+    answers.appendChild(button);
+  });
 }
 
 function checkAnswer(index) {
-    if (answered) return;
+  if (answered) return;
+  const question = questions[current];
+  const buttons = document.querySelectorAll("#answers button");
+  const feedback = document.getElementById("feedback");
 
-    const question = questions[current];
-    const buttons = document.querySelectorAll("#answers button");
-    const feedback = document.getElementById("feedback");
-
-    if (index === question.correct) {
-        answered = true;
-        points++;
-        buttons.forEach((button, i) => {
-            button.disabled = true;
-            if (i === question.correct) button.classList.add("correct-answer");
-        });
-        feedback.textContent = "✓ Correct! " + question.explanation + " Moving to the next question...";
-        feedback.className = "good";
-
-        // Automatically continue after the learner has time to read the feedback.
-        advanceTimer = setTimeout(() => {
-            advanceTimer = null;
-            nextQuestion();
-        }, 1400);
-    } else {
-        buttons[index].classList.add("wrong-answer");
-        buttons[index].disabled = true;
-        buttons[question.correct].classList.add("correct-answer");
-
-        feedback.textContent = "✗ Not quite. The correct answer is: " +
-            question.answers[question.correct] + ". " + question.explanation +
-            " Choose another answer to try again.";
-        feedback.className = "bad";
-    }
+  if (index === question.correct) {
+    answered = true;
+    points++;
+    buttons.forEach((button,i) => {
+      button.disabled = true;
+      if (i === question.correct) button.classList.add("correct-answer");
+    });
+    feedback.textContent = "✓ Correct! " + question.explanation + " Moving to the next question...";
+    feedback.className = "good";
+    advanceTimer = setTimeout(() => {
+      advanceTimer = null;
+      nextQuestion();
+    }, 1400);
+  } else {
+    buttons[index].classList.add("wrong-answer");
+    buttons[index].disabled = true;
+    buttons[question.correct].classList.add("correct-answer");
+    feedback.textContent = "✗ Not quite. The correct answer is: " + question.answers[question.correct] + ". " + question.explanation + " Choose another answer to try again.";
+    feedback.className = "bad";
+  }
 }
 
 function nextQuestion() {
-    if (!answered) return;
-
-    if (advanceTimer) clearTimeout(advanceTimer);
-    advanceTimer = null;
-    current++;
-
-    if (current < questions.length) {
-        showQuestion();
-    } else {
-        finishQuiz();
-    }
+  if (!answered) return;
+  if (advanceTimer) clearTimeout(advanceTimer);
+  advanceTimer = null;
+  current++;
+  if (current < questions.length) showQuestion();
+  else finishQuiz();
 }
 
 function finishQuiz() {
-    document.getElementById("question").textContent = "Quiz Completed!";
-    document.getElementById("answers").innerHTML = "";
-    document.getElementById("progress").textContent = "You completed all the questions!";
-    document.getElementById("feedback").textContent = "Well done for practising Python!";
-    document.getElementById("feedback").className = "good";
-    document.getElementById("next").hidden = true;
-    document.getElementById("score").textContent =
-        "Your score: " + points + " / " + questions.length;
-    document.getElementById("restart").hidden = false;
+  document.getElementById("question").textContent = "Level Completed!";
+  document.getElementById("answers").innerHTML = "";
+  document.getElementById("progress").textContent = "You completed the " + selectedLevel + " quiz!";
+  const feedback = document.getElementById("feedback");
+  feedback.textContent = points === questions.length ? "Perfect score! Amazing work!" : "Great effort! Keep practising to improve your score.";
+  feedback.className = "good";
+  document.getElementById("next").hidden = true;
+  document.getElementById("score").textContent = "Your score: " + points + " / " + questions.length;
+  document.getElementById("restart").hidden = false;
+  document.getElementById("changeLevel").hidden = false;
 }
-
-startQuiz();
 </script>
 </body>
 </html>
