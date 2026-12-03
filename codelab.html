@@ -1,225 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Pythoneer - Code Lab</title>
-
+<meta name="theme-color" content="#080f1e">
+<meta name="description" content="Practise Python in your browser with the free Pythoneer Code Lab. Write code, run it and learn from errors.">
+<title>Pythoneer | Python Code Lab</title>
+<link rel="icon" type="image/png" href="favicon.png.png">
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #080f1e;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    background: #101c32;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-header h2 {
-    color: #38bdf8;
-}
-
-header a {
-    color: white;
-    text-decoration: none;
-}
-
-.container {
-    max-width: 950px;
-    margin: auto;
-    padding: 35px 20px;
-}
-
-h1 {
-    color: #38bdf8;
-}
-
-.description {
-    color: #b8c5d8;
-}
-
-.editor {
-    background: #111c30;
-    padding: 20px;
-    border-radius: 12px;
-    margin-top: 25px;
-    border: 1px solid #263b59;
-}
-
-textarea {
-    width: 100%;
-    height: 230px;
-    background: #080f1e;
-    color: #38bdf8;
-    border: 1px solid #263b59;
-    border-radius: 8px;
-    padding: 15px;
-    font-family: monospace;
-    font-size: 15px;
-    resize: vertical;
-}
-
-button {
-    background: #0284c7;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 7px;
-    cursor: pointer;
-    margin-top: 12px;
-    font-size: 15px;
-}
-
-button:hover {
-    background: #0369a1;
-}
-
-.output {
-    background: #080f1e;
-    border: 1px solid #263b59;
-    border-radius: 8px;
-    padding: 15px;
-    min-height: 100px;
-    margin-top: 15px;
-    white-space: pre-wrap;
-    font-family: monospace;
-    overflow-wrap: anywhere;
-}
-
-.status {
-    color: #38bdf8;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #8da2bc;
-}
+:root{--bg:#080f1e;--panel:#101c32;--card:#14243d;--line:#263b59;--blue:#38bdf8;--muted:#b8c5d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8fbff;font-family:Arial,sans-serif;line-height:1.6}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px;color:var(--blue);text-decoration:none}
+nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#dbeafe;text-decoration:none;font-size:14px}nav a:hover{color:var(--blue)}
+.container{max-width:1100px;margin:auto;padding:32px 20px 45px}
+.hero{margin-bottom:24px}.eyebrow{color:var(--blue);font-size:12px;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(32px,5vw,45px);margin:7px 0}.hero p{color:var(--muted);margin:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px}.panel h2{font-size:17px;margin:0}
+.small{font-size:12px;color:#8da2bc}
+textarea{display:block;width:100%;min-height:340px;resize:vertical;background:#070d18;color:#d7efff;border:1px solid #304763;border-radius:9px;padding:17px;font:14px/1.7 Consolas,Monaco,monospace;tab-size:4;outline:none}
+textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px #38bdf833}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+button,.sample{border:1px solid #36516e;background:#1b304b;color:#e8f5ff;padding:10px 13px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+button:hover,.sample:hover{border-color:var(--blue);background:#244365}
+button.primary{background:#0284c7;border-color:#0284c7;color:white}button.primary:hover{background:#0369a1}
+button:disabled{opacity:.55;cursor:not-allowed}
+.output{min-height:205px;max-height:420px;overflow:auto;background:#070d18;border:1px solid #263b59;border-radius:9px;padding:15px;color:#b9f6ca;font:13px/1.7 Consolas,Monaco,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:13px 0 0}.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;display:inline-block}.dot.ready{background:#4ade80}.dot.error{background:#fb7185}
+.hint{color:var(--muted);font-size:13px;margin:13px 0 0}.samples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.samples button{font-size:12px;padding:8px 10px}
+.tips{margin-top:18px;background:#10243a;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:15px;color:#c6d5e7;font-size:13px}.tips strong{color:var(--blue)}
+footer{text-align:center;color:#8296af;padding:22px;border-top:1px solid var(--line)}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}textarea{min-height:270px}nav{gap:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<header>
-    <h2>PYTHONEER</h2>
-    <a href="index.html">Home</a>
-</header>
-
-<div class="container">
-
-    <h1>Python Code Lab</h1>
-
-    <p class="description">
-        Write Python code, run it and see what happens!
-    </p>
-
-    <div class="editor">
-
-        <h3>Your Code</h3>
-
-        <textarea id="code" spellcheck="false">print("Hello, World!")
+<header><a class="brand" href="index.html">PYTHONEER</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="python.html">Python Lessons</a><a href="html.html">HTML &amp; CSS</a><a href="quizzes.html">Quizzes</a><a href="pro.html">Pro</a></nav></header>
+<main class="container">
+<section class="hero"><span class="eyebrow">LEARN BY DOING</span><h1>Python Code Lab 💻</h1><p>Write Python, run your program and see the result right here. No installation needed.</p></section>
+<div class="workspace">
+<section class="panel">
+<div class="panel-head"><h2>⌨️ Your code</h2><span class="small">Python 3 · Browser editor</span></div>
+<textarea id="code" aria-label="Python code editor" spellcheck="false" autocapitalize="off" autocomplete="off">print("Hello, World!")
 
 name = "Student"
-
 print("Welcome to Pythoneer, " + name)</textarea>
-<button id="run">▶ Run Code</button>
-<button id="clear">Clear Output</button>
-<button id="clearInput">Clear Input</button>
-    
-
-
-
-
-
-        <h3>Output</h3>
-
-        <div class="output" id="output">Your results will appear here.</div>
-
-        <p class="status" id="status">Python is loading...</p>
-
-    </div>
-
+<div class="toolbar"><button class="primary" id="run" disabled>▶ Run Code</button><button id="reset">↺ Reset example</button><button id="clearInput">Clear code</button></div>
+<div class="samples"><button class="sample" data-sample="hello">Hello world</button><button class="sample" data-sample="math">Math</button><button class="sample" data-sample="loop">For loop</button><button class="sample" data-sample="if">If / else</button></div>
+<p class="hint">Tip: Press <strong>Ctrl + Enter</strong> to run your code.</p>
+</section>
+<section class="panel">
+<div class="panel-head"><h2>▣ Output</h2><button id="clearOutput">Clear output</button></div>
+<div class="output" id="output" role="status" aria-live="polite">Your program's results will appear here.</div>
+<div class="status"><span class="dot" id="dot"></span><span id="status">Loading Python engine… this can take a moment.</span></div>
+<div class="tips"><strong>Need a hint?</strong><br>Start with <code>print("your message")</code>. Make sure quotation marks and brackets match. Python also uses indentation for if statements and loops.</div>
+</section>
 </div>
-
-<footer>
-    © 2026 Pythoneer | Learn. Practise. Create.
-</footer>
-
+</main>
+<footer>© 2026 Pythoneer · Learn. Practise. Create.</footer>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js"></script>
-
 <script>
-let pyodide;
-let running = false;
-
-async function loadPython() {
-    const status = document.getElementById("status");
-
-    try {
-        pyodide = await loadPyodide();
-        status.textContent = "Python is ready! Start coding.";
-    } catch (error) {
-        status.textContent = "Could not load Python. Check your internet connection.";
-    }
+const editor=document.getElementById("code");
+const output=document.getElementById("output");
+const statusText=document.getElementById("status");
+const dot=document.getElementById("dot");
+const runButton=document.getElementById("run");
+const starter='print("Hello, World!")\n\nname = "Student"\nprint("Welcome to Pythoneer, " + name)';
+const examples={
+hello:'print("Hello, World!")\nprint("I am learning Python!")',
+math:'first_number = 12\nsecond_number = 8\nprint("Answer:", first_number + second_number)',
+loop:'for number in range(1, 6):\n    print(number)',
+if:'score = 75\n\nif score >= 50:\n    print("You passed!")\nelse:\n    print("Try again!")'
+};
+let pyodide=null;
+let running=false;
+function setStatus(message,type="wait"){
+ statusText.textContent=message;
+ dot.className="dot"+(type==="ready"?" ready":type==="error"?" error":"");
 }
-
-document.getElementById("run").addEventListener("click", async function() {
-
-    const code = document.getElementById("code").value;
-    const output = document.getElementById("output");
-    const status = document.getElementById("status");
-
-    if (!pyodide || running) {
-        status.textContent = "Please wait for Python to load.";
-        return;
-    }
-
-    running = true;
-    output.textContent = "";
-    status.textContent = "Running your code...";
-
-    try {
-        pyodide.setStdout({
-            batched: (text) => {
-                output.textContent += text + "\n";
-            }
-        });
-
-        await pyodide.runPythonAsync(code);
-
-        if (!output.textContent) {
-            output.textContent = "Code finished successfully!";
-        }
-
-        status.textContent = "Finished successfully!";
-    } catch (error) {
-        output.textContent = String(error);
-        status.textContent = "There was an error in your code.";
-    } finally {
-        running = false;
-    }
-});
-
-document.getElementById("clear").addEventListener("click", function() {
-    document.getElementById("output").textContent = "";
-});
-document.getElementById("clearInput").addEventListener("click", function() {
-    document.getElementById("code").value = "";
+async function loadPython(){
+ try{
+  pyodide=await loadPyodide();
+  runButton.disabled=false;
+  setStatus("Python is ready. Start coding!","ready");
+ }catch(error){
+  setStatus("Python could not load. Check your internet connection and refresh.","error");
+ }
+}
+async function runCode(){
+ if(!pyodide||running)return;
+ running=true;runButton.disabled=true;output.textContent="";
+ setStatus("Running your code…");
+ let printed=false;
+ pyodide.setStdout({batched:(text)=>{printed=true;output.textContent+=(output.textContent?"\n":"")+text;}});
+ pyodide.setStderr({batched:(text)=>{output.textContent+=(output.textContent?"\n":"")+text;}});
+ try{
+  await pyodide.runPythonAsync(editor.value);
+  if(!printed&&!output.textContent)output.textContent="Your code finished successfully. It did not print any output.";
+  setStatus("Finished successfully!","ready");
+ }catch(error){
+  output.textContent=String(error);
+  setStatus("There is an error in your code. Read the message above.","error");
+ }finally{
+  running=false;runButton.disabled=false;
+ }
+}
+runButton.addEventListener("click",runCode);
+document.getElementById("clearOutput").addEventListener("click",()=>{output.textContent="";setStatus(pyodide?"Output cleared. Python is ready.":"Python is still loading.",pyodide?"ready":"wait");});
+document.getElementById("clearInput").addEventListener("click",()=>{editor.value="";editor.focus();});
+document.getElementById("reset").addEventListener("click",()=>{editor.value=starter;editor.focus();});
+document.querySelectorAll("[data-sample]").forEach(button=>button.addEventListener("click",()=>{editor.value=examples[button.dataset.sample];editor.focus();}));
+editor.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&event.ctrlKey){event.preventDefault();runCode();}
+ if(event.key==="Tab"){event.preventDefault();const start=editor.selectionStart;const end=editor.selectionEnd;editor.setRangeText("    ",start,end,"end");}
 });
 loadPython();
 </script>
-
 </body>
 </html>
-
