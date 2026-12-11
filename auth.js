@@ -63,6 +63,8 @@
       return;
     }
 
+    // Remove any previous account's browser data before restoring this account.
+    PROGRESS_KEYS.forEach(key => localStorage.removeItem(key));
     if (data && data.progress && typeof data.progress === "object") {
       Object.entries(data.progress).forEach(([key, value]) => {
         if (PROGRESS_KEYS.includes(key) && typeof value === "string") {
