@@ -95,6 +95,7 @@ async function runCode(){
  setStatus("Running your code…");
  let printed=false;
  pyodide.setStdout({batched:(text)=>{printed=true;output.textContent+=(output.textContent?"\n":"")+text;}});
+  pyodide.setStdin({stdin:()=>{const answer=window.prompt("Python input() is asking for a value:");return answer===null?"":answer;}});
  pyodide.setStderr({batched:(text)=>{output.textContent+=(output.textContent?"\n":"")+text;}});
  try{
   await pyodide.runPythonAsync(editor.value);
