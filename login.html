@@ -53,16 +53,22 @@ button:hover{background:#0369a1}button:disabled{opacity:.55;cursor:wait}
  const form=document.getElementById("authForm"),heading=document.getElementById("heading"),usernameWrap=document.getElementById("usernameWrap"),submit=document.getElementById("submit"),switchText=document.getElementById("switchText"),message=document.getElementById("message");
  let mode="signup";
  function showMessage(text,isError=false){message.textContent=text;message.style.color=isError?"#fca5a5":"#86efac";}
- document.getElementById("switchMode").addEventListener("click",()=>{
+ function toggleMode(){
   mode=mode==="signup"?"signin":"signup";
   heading.textContent=mode==="signup"?"Create your account":"Welcome back";
   usernameWrap.hidden=mode!=="signup";
   document.getElementById("password").autocomplete=mode==="signup"?"new-password":"current-password";
   submit.textContent=mode==="signup"?"Create account":"Sign in";
-  switchText.innerHTML=mode==="signup"?'Already have an account? <button id="switchMode" type="button">Sign in</button>':'New to Pythoneer? <button id="switchMode" type="button">Create an account</button>';
-  document.getElementById("switchMode").addEventListener("click",()=>document.querySelector("#switchMode").click(),{once:true});
+  switchText.textContent=mode==="signup"?"Already have an account? ":"New to Pythoneer? ";
+  const toggle=document.createElement("button");
+  toggle.type="button";
+  toggle.id="switchMode";
+  toggle.textContent=mode==="signup"?"Sign in":"Create an account";
+  toggle.addEventListener("click",toggleMode);
+  switchText.appendChild(toggle);
   showMessage("");
- });
+ }
+document.getElementById("switchMode").addEventListener("click",toggleMode);
  form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(!window.supabase||!window.supabase.createClient){showMessage("Sign-in service is still loading. Refresh and try again.",true);return;}
