@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1e">
+<title>Pythoneer | Sign in</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 80% 0%,rgba(14,116,180,.22),transparent 38%),#080f1e;color:#fff;font-family:Arial,sans-serif}
+.card{width:min(100%,480px);padding:30px;background:linear-gradient(145deg,#172b47,#101c32);border:1px solid #315071;border-radius:18px;box-shadow:0 22px 70px #0006}
+.brand{display:block;text-align:center;color:#38bdf8;text-decoration:none;font-size:25px;font-weight:900;letter-spacing:2px}
+h1{text-align:center;margin:20px 0 6px;font-size:28px} .sub{text-align:center;color:#b8c5d8;margin:0 0 22px;line-height:1.5}
+label{display:block;margin:13px 0 6px;color:#dbeafe;font-size:13px;font-weight:bold}
+input{width:100%;padding:12px 13px;border-radius:9px;border:1px solid #36516e;background:#071323;color:white;font:15px Arial;outline:none}
+input:focus{border-color:#38bdf8;box-shadow:0 0 0 2px #38bdf833}
+button{width:100%;padding:12px;border:0;border-radius:9px;background:#0284c7;color:#fff;font-weight:bold;font-size:14px;cursor:pointer;margin-top:14px}
+button:hover{background:#0369a1}button:disabled{opacity:.55;cursor:wait}
+.social{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.social button{background:#1b304b;border:1px solid #36516e;margin-top:0;padding:11px 6px}.social button:hover{border-color:#38bdf8}
+.divider{display:flex;align-items:center;gap:12px;color:#8296af;font-size:12px;margin:19px 0}.divider:before,.divider:after{content:"";height:1px;background:#36516e;flex:1}
+.switch{text-align:center;color:#b8c5d8;font-size:13px;margin:17px 0 0}.switch button{width:auto;background:none;color:#7dd3fc;padding:0;margin:0;text-decoration:underline}
+#message{min-height:22px;margin-top:14px;color:#fcd34d;font-size:13px;line-height:1.5;text-align:center}
+.note{font-size:11px;color:#8da5c2;line-height:1.5;margin:18px 0 0;text-align:center}
+.back{display:block;text-align:center;margin-top:18px;color:#7dd3fc;text-decoration:none;font-size:13px}
+</style>
+<script>document.documentElement.classList.add("pythoneer-auth-check");</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js" defer></script>
+</head>
+<body>
+<main class="card">
+<a class="brand" href="index.html">PYTHONEER</a>
+<h1 id="heading">Create your account</h1>
+<p class="sub">Save your coding progress and continue learning on another device.</p>
+<form id="authForm">
+<div id="usernameWrap"><label for="username">Username</label><input id="username" maxlength="24" autocomplete="nickname" placeholder="Choose a display name"></div>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+<label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters">
+<button id="submit" type="submit">Create account</button>
+</form>
+<p class="switch" id="switchText">Already have an account? <button id="switchMode" type="button">Sign in</button></p>
+<div class="divider">OR CONTINUE WITH</div>
+<div class="social">
+<button type="button" data-provider="google">Google</button>
+<button type="button" data-provider="facebook">Facebook</button>
+<button type="button" data-provider="github">GitHub</button>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<p class="note">Use an email address you can access. Your username is a display name. Never share your password. Social sign-in buttons will work after each provider is configured in Supabase.</p>
+<a class="back" href="index.html">← Back to Pythoneer</a>
+</main>
+<script>
+(() => {
+ const form=document.getElementById("authForm"),heading=document.getElementById("heading"),usernameWrap=document.getElementById("usernameWrap"),submit=document.getElementById("submit"),switchText=document.getElementById("switchText"),message=document.getElementById("message");
+ let mode="signup";
+ function showMessage(text,isError=false){message.textContent=text;message.style.color=isError?"#fca5a5":"#86efac";}
+ document.getElementById("switchMode").addEventListener("click",()=>{
+  mode=mode==="signup"?"signin":"signup";
+  heading.textContent=mode==="signup"?"Create your account":"Welcome back";
+  usernameWrap.hidden=mode!=="signup";
+  document.getElementById("password").autocomplete=mode==="signup"?"new-password":"current-password";
+  submit.textContent=mode==="signup"?"Create account":"Sign in";
+  switchText.innerHTML=mode==="signup"?'Already have an account? <button id="switchMode" type="button">Sign in</button>':'New to Pythoneer? <button id="switchMode" type="button">Create an account</button>';
+  document.getElementById("switchMode").addEventListener("click",()=>document.querySelector("#switchMode").click(),{once:true});
+  showMessage("");
+ });
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!window.supabase||!window.supabase.createClient){showMessage("Sign-in service is still loading. Refresh and try again.",true);return;}
+  const client=window.supabase.createClient("https://odtuouxbxdkrmhiqkifg.supabase.co","sb_publishable_C1CaWvryTtgas7Cd0p9_Uw_6MWWhEQS");
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const username=document.getElementById("username").value.trim();
+  submit.disabled=true;showMessage(mode==="signup"?"Creating your account…":"Signing you in…");
+  try{
+   let result;
+   if(mode==="signup"){
+    if(password.length<8)throw new Error("Use a password with at least 8 characters.");
+    result=await client.auth.signUp({email,password,options:{data:{username:username||"Learner"},emailRedirectTo:new URL("index.html",window.location.href).href}});
+    if(result.error)throw result.error;
+    if(result.data.session){showMessage("Account created! Opening Pythoneer…");window.location.href="index.html";}
+    else showMessage("Account created! Check your email for a confirmation link, then sign in.");
+   }else{
+    result=await client.auth.signInWithPassword({email,password});
+    if(result.error)throw result.error;
+    const next=new URLSearchParams(window.location.search).get("next");
+    window.location.href=next&&next.startsWith("/")&&!next.startsWith("//")?next:"index.html";
+   }
+  }catch(error){showMessage(error.message||"Something went wrong. Please try again.",true);}
+  finally{submit.disabled=false;}
+ });
+ document.querySelectorAll("[data-provider]").forEach(button=>button.addEventListener("click",async()=>{
+  const provider=button.dataset.provider;const client=window.supabase.createClient("https://odtuouxbxdkrmhiqkifg.supabase.co","sb_publishable_C1CaWvryTtgas7Cd0p9_Uw_6MWWhEQS");
+  document.querySelectorAll("[data-provider]").forEach(item=>item.disabled=true);
+  showMessage("Opening "+provider+" sign-in…");
+  const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:new URL("index.html",window.location.href).href}});
+  if(error){showMessage(error.message,true);document.querySelectorAll("[data-provider]").forEach(item=>item.disabled=false);}
+ }));
+})();
+</script>
+</body></html>
