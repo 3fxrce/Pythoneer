@@ -47,5 +47,9 @@ pre{background:#070d18;color:#a5e3ff;border:1px solid #263b59;border-radius:10px
 </main><footer>© 2026 Pythoneer · Learn. Practise. Create.</footer>
 <script>
 function checkAnswer(choice){const answer=document.getElementById("answer");if(choice==="B"){answer.textContent="✓ Correct! The paragraph element is <p>.";answer.style.color="#86efac";}else{answer.textContent="Not quite. Try again — the paragraph element is a short, one-letter tag.";answer.style.color="#fca5a5";}}
-</script><script src="assistant.js" defer></script>
+</script>
+<style>.pythoneer-auth-check body{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js" defer></script>
+<script src="assistant.js" defer></script>
 </body></html>
